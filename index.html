@@ -33,12 +33,11 @@
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-lg">J</div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight" data-i18n="brand_title">JARVIS CASH DISBURSEMENT <span class="text-cyan-400">SP</span></h1>
-          <p class="text-[11px] text-slate-400" data-i18n="brand_subtitle">Mobile Payment Service Provider Platform · Built for IOM Haiti Cash Transfer Programs</p>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight" data-i18n="brand_title"></h1>
+          <p class="text-[11px] text-slate-400" data-i18n="brand_subtitle"></p>
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap text-[11px]">
-        <!-- LANGUAGE SELECTOR -->
         <select id="lang-select" aria-label="Language" class="px-2.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-400/50 focus:outline-none focus:border-cyan-300 cursor-pointer">
           <option value="en">🇺🇸 English</option>
           <option value="fr">🇫🇷 Français</option>
@@ -46,8 +45,8 @@
           <option value="es">🇪🇸 Español</option>
           <option value="pt">🇧🇷 Português</option>
         </select>
-        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold" data-i18n="tender_pill">🟢 Tender: IOM HT · Deadline 21 Jan 2027</span>
-        <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold hover:bg-sky-500/25" data-i18n="iom_link">↗ IOM Procurement Page</a>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold" data-i18n="tender_pill"></span>
+        <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold hover:bg-sky-500/25" data-i18n="iom_link"></a>
         <a href="https://deslandes1.github.io/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-bold hover:bg-cyan-500/25">🌐 deslandes1.github.io</a>
       </div>
     </div>
@@ -56,12 +55,12 @@
   <!-- NAV TABS -->
   <nav class="glass border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-1 py-2" id="tabs">
-      <button data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950"><span data-i18n="tab_dashboard">📊 Dashboard</span></button>
-      <button data-tab="beneficiaries" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_beneficiaries">👥 Beneficiary Registry</span></button>
-      <button data-tab="disburse" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_disburse">💸 Bulk Disbursement</span></button>
-      <button data-tab="providers" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_providers">🏦 Haitian Providers</span></button>
-      <button data-tab="reconcile" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_reconcile">🔄 Reconciliation</span></button>
-      <button data-tab="compliance" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_compliance">🛡️ Compliance</span></button>
+      <button data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950"><span data-i18n="tab_dashboard"></span></button>
+      <button data-tab="beneficiaries" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_beneficiaries"></span></button>
+      <button data-tab="disburse" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_disburse"></span></button>
+      <button data-tab="providers" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_providers"></span></button>
+      <button data-tab="reconcile" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_reconcile"></span></button>
+      <button data-tab="compliance" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_compliance"></span></button>
     </div>
   </nav>
 
@@ -70,29 +69,29 @@
     <!-- DASHBOARD TAB -->
     <section id="tab-dashboard" class="tab-panel space-y-5">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_ben">Beneficiaries</div><div id="kpi-ben" class="mono text-2xl sm:text-3xl font-black text-cyan-300 mt-1">0</div><div class="text-[11px] text-emerald-300 mt-0.5" data-i18n="kpi_ben_sub">Registered households</div></div>
-        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_htg">Disbursed (HTG)</div><div id="kpi-htg" class="mono text-2xl sm:text-3xl font-black text-emerald-300 mt-1">0</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="kpi_htg_sub">Total transferred value</div></div>
-        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_tx">Transactions</div><div id="kpi-tx" class="mono text-2xl sm:text-3xl font-black text-amber-300 mt-1">0</div><div id="kpi-tx-ok" class="text-[11px] text-emerald-300 mt-0.5">0 successful</div></div>
-        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_rate">Success Rate</div><div id="kpi-rate" class="mono text-2xl sm:text-3xl font-black text-white mt-1">—</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="kpi_rate_sub">Completed / total</div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_ben"></div><div id="kpi-ben" class="mono text-2xl sm:text-3xl font-black text-cyan-300 mt-1">0</div><div class="text-[11px] text-emerald-300 mt-0.5" data-i18n="kpi_ben_sub"></div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_htg"></div><div id="kpi-htg" class="mono text-2xl sm:text-3xl font-black text-emerald-300 mt-1">0</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="kpi_htg_sub"></div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_tx"></div><div id="kpi-tx" class="mono text-2xl sm:text-3xl font-black text-amber-300 mt-1">0</div><div id="kpi-tx-ok" class="text-[11px] text-emerald-300 mt-0.5"></div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_rate"></div><div id="kpi-rate" class="mono text-2xl sm:text-3xl font-black text-white mt-1">—</div><div class="text-[11px] text-slate-400 mt-0.5" data-i18n="kpi_rate_sub"></div></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 glass glow rounded-2xl p-5">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-extrabold text-white" data-i18n="provider_bars_title">Disbursement by Provider Channel</h2>
-            <span class="text-[10px] mono text-slate-500" data-i18n="htg_value">HTG VALUE</span>
+            <h2 class="text-sm font-extrabold text-white" data-i18n="provider_bars_title"></h2>
+            <span class="text-[10px] mono text-slate-500" data-i18n="htg_value"></span>
           </div>
           <div id="provider-bars" class="space-y-2.5"></div>
         </div>
         <div class="glass rounded-2xl p-5 space-y-2">
-          <h2 class="text-sm font-extrabold text-white" data-i18n="alignment_title">IOM Tender Alignment</h2>
+          <h2 class="text-sm font-extrabold text-white" data-i18n="alignment_title"></h2>
           <ul class="text-xs text-slate-300 space-y-1.5" id="alignment-list"></ul>
-          <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="block mt-2 text-center px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs" data-i18n="open_iom">↗ Open IOM Haiti Procurement</a>
+          <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="block mt-2 text-center px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs" data-i18n="open_iom"></a>
         </div>
       </div>
 
       <div class="glass rounded-2xl p-5">
-        <h2 class="text-sm font-extrabold text-white mb-3" data-i18n="recent_activity">Recent Activity</h2>
+        <h2 class="text-sm font-extrabold text-white mb-3" data-i18n="recent_activity"></h2>
         <div id="activity-log" class="space-y-1.5 text-xs max-h-64 overflow-y-auto mono"></div>
       </div>
 
@@ -102,22 +101,16 @@
           <div class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 via-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-cyan-500/25 shrink-0">GD</div>
             <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300" data-i18n="dev_card_title">Developer &amp; Owner</div>
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300" data-i18n="dev_card_title"></div>
               <h3 class="text-lg sm:text-xl font-black text-white">Gesner Deslandes</h3>
-              <p class="text-xs font-bold text-emerald-300" data-i18n="dev_card_role">Software Developer — Jarvis Global Technology Company</p>
-              <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="dev_card_sub">Founder &amp; Engineer-in-Chief · GlobalInternet.py</p>
+              <p class="text-xs font-bold text-emerald-300" data-i18n="dev_card_role"></p>
+              <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="dev_card_sub"></p>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs w-full sm:w-auto">
-            <a href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20am%20visiting%20Jarvis%20Cash%20Disbursement%20SP%20and%20want%20to%20chat." target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 font-bold transition">
-              📱 (509)-47385663
-            </a>
-            <a href="mailto:deslandes78@gmail.com?subject=Jarvis%20Cash%20Disbursement%20SP%20Inquiry" class="text-center px-3 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/35 font-bold transition break-all">
-              ✉️ deslandes78@gmail.com
-            </a>
-            <a href="https://deslandes1.github.io/" target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-extrabold transition">
-              🌐 deslandes1.github.io ↗
-            </a>
+            <a href="https://wa.me/50947385663?text=Hello%20Gesner%20Deslandes%2C%20I%20am%20visiting%20Jarvis%20Cash%20Disbursement%20SP%20and%20want%20to%20chat." target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 font-bold transition">📱 (509)-47385663</a>
+            <a href="mailto:deslandes78@gmail.com?subject=Jarvis%20Cash%20Disbursement%20SP%20Inquiry" class="text-center px-3 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/35 font-bold transition break-all">✉️ deslandes78@gmail.com</a>
+            <a href="https://deslandes1.github.io/" target="_blank" rel="noopener noreferrer" class="text-center px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-extrabold transition">🌐 deslandes1.github.io ↗</a>
           </div>
         </div>
       </div>
@@ -128,16 +121,16 @@
       <div class="glass glow rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-sm font-extrabold text-white" data-i18n="ben_title">Beneficiary Registry</h2>
-            <p class="text-[11px] text-slate-400" data-i18n="ben_subtitle">Register households — supports ID-free entry via unique token/coupon.</p>
+            <h2 class="text-sm font-extrabold text-white" data-i18n="ben_title"></h2>
+            <p class="text-[11px] text-slate-400" data-i18n="ben_subtitle"></p>
           </div>
-          <span id="ben-count-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">0 beneficiaries</span>
+          <span id="ben-count-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"></span>
         </div>
 
         <form id="ben-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-          <input id="ben-name" required data-i18n-placeholder="ph_name" placeholder="Full name" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
-          <input id="ben-phone" required data-i18n-placeholder="ph_phone" placeholder="Phone (e.g. 5093xxxxxxx)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
-          <input id="ben-dept" required data-i18n-placeholder="ph_dept" placeholder="Department (e.g. Ouest)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+          <input id="ben-name" required data-i18n-placeholder="ph_name" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+          <input id="ben-phone" required data-i18n-placeholder="ph_phone" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <input id="ben-dept" required data-i18n-placeholder="ph_dept" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
           <select id="ben-provider" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white">
             <option value="MonCash">MonCash (Digicel)</option>
             <option value="Natcash">Natcash (Natcom)</option>
@@ -147,12 +140,12 @@
             <option value="Unitransfer">Unitransfer</option>
             <option value="CashInEnvelope">Cash-in-Envelope</option>
           </select>
-          <label class="flex items-center gap-2 text-slate-300"><input id="ben-noid" type="checkbox" class="w-4 h-4 accent-cyan-400" /> <span data-i18n="no_id_label">No ID (token/coupon)</span></label>
-          <input id="ben-amount" type="number" min="1" value="10000" data-i18n-placeholder="ph_amount" placeholder="Default amount (HTG)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <label class="flex items-center gap-2 text-slate-300"><input id="ben-noid" type="checkbox" class="w-4 h-4 accent-cyan-400" /> <span data-i18n="no_id_label"></span></label>
+          <input id="ben-amount" type="number" min="1" value="10000" data-i18n-placeholder="ph_amount" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
           <div class="sm:col-span-2 flex gap-2">
-            <button type="submit" class="flex-1 px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold" data-i18n="btn_register">➕ Register Beneficiary</button>
-            <button type="button" id="ben-seed" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold" data-i18n="btn_demo">🌱 Load Demo (5)</button>
-            <button type="button" id="ben-clear" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 font-bold" data-i18n="btn_clear">🗑 Clear</button>
+            <button type="submit" class="flex-1 px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold" data-i18n="btn_register"></button>
+            <button type="button" id="ben-seed" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold" data-i18n="btn_demo"></button>
+            <button type="button" id="ben-clear" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 font-bold" data-i18n="btn_clear"></button>
           </div>
         </form>
       </div>
@@ -162,64 +155,64 @@
           <table class="w-full text-xs">
             <thead class="bg-slate-900/90 text-slate-400 uppercase text-[10px] tracking-wider">
               <tr>
-                <th class="text-left px-3 py-2" data-i18n="th_name">Name</th>
-                <th class="text-left px-3 py-2" data-i18n="th_phone">Phone</th>
-                <th class="text-left px-3 py-2" data-i18n="th_dept">Dept</th>
-                <th class="text-left px-3 py-2" data-i18n="th_provider">Provider</th>
-                <th class="text-left px-3 py-2" data-i18n="th_token">Token</th>
-                <th class="text-right px-3 py-2" data-i18n="th_amount">Default (HTG)</th>
-                <th class="text-left px-3 py-2" data-i18n="th_status">Status</th>
+                <th class="text-left px-3 py-2" data-i18n="th_name"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_phone"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_dept"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_provider"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_token"></th>
+                <th class="text-right px-3 py-2" data-i18n="th_amount"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_status"></th>
               </tr>
             </thead>
             <tbody id="ben-table" class="divide-y divide-slate-800/70"></tbody>
           </table>
         </div>
-        <div id="ben-empty" class="p-6 text-center text-xs text-slate-400" data-i18n="ben_empty">No beneficiaries yet. Register one above or load the demo set.</div>
+        <div id="ben-empty" class="p-6 text-center text-xs text-slate-400" data-i18n="ben_empty"></div>
       </div>
     </section>
 
     <!-- DISBURSE TAB -->
     <section id="tab-disburse" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5 space-y-3">
-        <h2 class="text-sm font-extrabold text-white" data-i18n="disburse_title">Bulk Disbursement Engine</h2>
-        <p class="text-[11px] text-slate-400" data-i18n="disburse_subtitle">Select beneficiaries (or all), choose a cycle label, and run a simulated multi-provider disbursement. In production this calls the MonCash / Natcash / KESPAM APIs with your approved SP credentials.</p>
+        <h2 class="text-sm font-extrabold text-white" data-i18n="disburse_title"></h2>
+        <p class="text-[11px] text-slate-400" data-i18n="disburse_subtitle"></p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <input id="cycle-label" value="IOM-CYCLE-2026-Q1" data-i18n-placeholder="ph_cycle" placeholder="Cycle label" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
-          <input id="cycle-amount" type="number" min="1" value="10000" data-i18n-placeholder="ph_cycle_amount" placeholder="Amount per household (HTG)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
-          <button id="btn-disburse-all" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold" data-i18n="btn_disburse_all">💸 Disburse to All Beneficiaries</button>
+          <input id="cycle-label" value="IOM-CYCLE-2026-Q1" data-i18n-placeholder="ph_cycle" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <input id="cycle-amount" type="number" min="1" value="10000" data-i18n-placeholder="ph_cycle_amount" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <button id="btn-disburse-all" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold" data-i18n="btn_disburse_all"></button>
         </div>
         <div id="disburse-summary" class="text-xs text-slate-300 bg-slate-900/70 border border-slate-800 rounded-xl p-3 hidden"></div>
       </div>
 
       <div class="glass rounded-2xl overflow-hidden">
         <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-          <h3 class="text-xs font-extrabold text-white uppercase tracking-wider" data-i18n="ledger_title">Transaction Ledger</h3>
-          <button id="btn-export-tx" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold" data-i18n="btn_export_csv">⬇ Export CSV</button>
+          <h3 class="text-xs font-extrabold text-white uppercase tracking-wider" data-i18n="ledger_title"></h3>
+          <button id="btn-export-tx" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold" data-i18n="btn_export_csv"></button>
         </div>
         <div class="overflow-x-auto max-h-96">
           <table class="w-full text-xs">
             <thead class="bg-slate-900/90 text-slate-400 uppercase text-[10px] tracking-wider sticky top-0">
               <tr>
-                <th class="text-left px-3 py-2" data-i18n="th_ref">Ref</th>
-                <th class="text-left px-3 py-2" data-i18n="th_beneficiary">Beneficiary</th>
-                <th class="text-left px-3 py-2" data-i18n="th_provider">Provider</th>
-                <th class="text-right px-3 py-2" data-i18n="th_amount_htg">Amount (HTG)</th>
-                <th class="text-left px-3 py-2" data-i18n="th_status">Status</th>
-                <th class="text-left px-3 py-2" data-i18n="th_time">Time</th>
+                <th class="text-left px-3 py-2" data-i18n="th_ref"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_beneficiary"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_provider"></th>
+                <th class="text-right px-3 py-2" data-i18n="th_amount_htg"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_status"></th>
+                <th class="text-left px-3 py-2" data-i18n="th_time"></th>
               </tr>
             </thead>
             <tbody id="tx-table" class="divide-y divide-slate-800/70"></tbody>
           </table>
         </div>
-        <div id="tx-empty" class="p-6 text-center text-xs text-slate-400" data-i18n="tx_empty">No transactions yet. Run a disbursement above.</div>
+        <div id="tx-empty" class="p-6 text-center text-xs text-slate-400" data-i18n="tx_empty"></div>
       </div>
     </section>
 
     <!-- PROVIDERS TAB -->
     <section id="tab-providers" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5">
-        <h2 class="text-sm font-extrabold text-white" data-i18n="providers_title">Integrated Haitian Mobile Payment Providers</h2>
-        <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="providers_subtitle">Multi-provider LTA model — IOM requires nationwide coverage, ID-free fallback, and reconciliation across channels.</p>
+        <h2 class="text-sm font-extrabold text-white" data-i18n="providers_title"></h2>
+        <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="providers_subtitle"></p>
         <div id="providers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4"></div>
       </div>
     </section>
@@ -229,12 +222,12 @@
       <div class="glass glow rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-extrabold text-white" data-i18n="reconcile_title">Daily Reconciliation</h2>
-            <p class="text-[11px] text-slate-400" data-i18n="reconcile_subtitle">Simulates provider confirmation callbacks and flags failed transactions for retry.</p>
+            <h2 class="text-sm font-extrabold text-white" data-i18n="reconcile_title"></h2>
+            <p class="text-[11px] text-slate-400" data-i18n="reconcile_subtitle"></p>
           </div>
           <div class="flex gap-2">
-            <button id="btn-reconcile" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs" data-i18n="btn_reconcile">🔄 Run Reconciliation</button>
-            <button id="btn-retry-failed" class="px-4 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-xs" data-i18n="btn_retry_failed">↻ Retry Failed</button>
+            <button id="btn-reconcile" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs" data-i18n="btn_reconcile"></button>
+            <button id="btn-retry-failed" class="px-4 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-xs" data-i18n="btn_retry_failed"></button>
           </div>
         </div>
         <div id="reconcile-summary" class="text-xs text-slate-300 bg-slate-900/70 border border-slate-800 rounded-xl p-3 hidden"></div>
@@ -244,10 +237,10 @@
     <!-- COMPLIANCE TAB -->
     <section id="tab-compliance" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5 space-y-3">
-        <h2 class="text-sm font-extrabold text-white" data-i18n="compliance_title">IOM Proposal Compliance Checklist</h2>
-        <p class="text-[11px] text-slate-400" data-i18n="compliance_subtitle">What the applying entity must provide alongside this platform.</p>
+        <h2 class="text-sm font-extrabold text-white" data-i18n="compliance_title"></h2>
+        <p class="text-[11px] text-slate-400" data-i18n="compliance_subtitle"></p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs" id="compliance-grid"></div>
-        <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs" data-i18n="open_iom">↗ Open IOM Haiti Procurement Page</a>
+        <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs" data-i18n="open_iom"></a>
       </div>
     </section>
 
@@ -257,10 +250,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
       <div class="flex items-center gap-2">
         <span class="font-black text-cyan-400">J</span>
-        <span data-i18n="footer_text">Jarvis Cash Disbursement SP</span>
+        <span data-i18n="footer_text"></span>
       </div>
       <div class="text-center sm:text-right">
-        <span data-i18n="footer_built">Built by Gesner Deslandes — Software Developer, Jarvis Global Technology Company</span>
+        <span data-i18n="footer_built"></span>
         · <a href="https://deslandes1.github.io/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">deslandes1.github.io</a>
         · <a href="mailto:deslandes78@gmail.com" class="text-cyan-300 hover:underline">deslandes78@gmail.com</a>
         · <a href="https://wa.me/50947385663" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline">(509)-47385663</a>
@@ -270,9 +263,8 @@
 
   <script>
     // ============================================================
-    // JARVIS CASH DISBURSEMENT SP — MULTILINGUAL CLIENT LOGIC
+    // TRANSLATIONS
     // ============================================================
-
     const I18N = {
       en: {
         brand_title:'JARVIS CASH DISBURSEMENT SP',
@@ -315,7 +307,6 @@
         status_pending:'PENDING', status_paid:'PAID', status_failed:'FAILED', status_success:'SUCCESS',
         activity_register:'Registered beneficiary', activity_demo:'Loaded 5 demo beneficiaries', activity_disburse:'Disbursement run', activity_reconcile:'Reconciliation', activity_retry:'Retry failed',
         confirm_clear:'Clear all beneficiaries and transactions?', alert_no_ben:'No beneficiaries registered. Add some first.',
-        alert_unsupported:'Speech recognition not supported in this browser.',
         providers:[
           { name:'MonCash (Digicel)', icon:'📱', type:'Mobile Wallet', coverage:'Nationwide · 30.79% share', api:'MonCash Disbursement API', note:'Largest mobile wallet; full ID required for standard use.' },
           { name:'Natcash (Natcom)', icon:'📲', type:'Mobile Wallet', coverage:'Nationwide', api:'Natcash Business API', note:'Growing rural wallet; alternative channel.' },
@@ -367,7 +358,6 @@
         status_pending:'EN ATTENTE', status_paid:'PAYÉ', status_failed:'ÉCHOUÉ', status_success:'SUCCÈS',
         activity_register:'Bénéficiaire enregistré', activity_demo:'5 bénéficiaires de démo chargés', activity_disburse:'Exécution du décaissement', activity_reconcile:'Réconciliation', activity_retry:'Nouvel essai des échecs',
         confirm_clear:'Effacer tous les bénéficiaires et transactions ?', alert_no_ben:'Aucun bénéficiaire enregistré. Ajoutez-en d\'abord.',
-        alert_unsupported:'La reconnaissance vocale n\'est pas prise en charge dans ce navigateur.',
         providers:[
           { name:'MonCash (Digicel)', icon:'📱', type:'Portefeuille mobile', coverage:'National · 30,79 % de part', api:'API MonCash Disbursement', note:'Plus grand portefeuille mobile ; pièce d\'identité requise pour usage standard.' },
           { name:'Natcash (Natcom)', icon:'📲', type:'Portefeuille mobile', coverage:'National', api:'API Natcash Business', note:'Portefeuille rural en croissance ; canal alternatif.' },
@@ -419,7 +409,6 @@
         status_pending:'AN TANT', status_paid:'PEYE', status_failed:'ECHWE', status_success:'SIKSÈ',
         activity_register:'Benefisyè anrejistre', activity_demo:'5 benefisyè demo chaje', activity_disburse:'Ekzekisyon debousman', activity_reconcile:'Rekonsilyasyon', activity_retry:'Re-eseye echèk yo',
         confirm_clear:'Efase tout benefisyè ak tranzaksyon yo?', alert_no_ben:'Pa gen benefisyè ki anrejistre. Ajoute kèk anvan.',
-        alert_unsupported:'Rekonesans vwa pa sipòte nan navigatè sa a.',
         providers:[
           { name:'MonCash (Digicel)', icon:'📱', type:'Bous mobil', coverage:'Nasyonal · 30.79% pati', api:'API MonCash Disbursement', note:'Pi gwo bous mobil; pyès idantite obligatwa pou itilizasyon estanda.' },
           { name:'Natcash (Natcom)', icon:'📲', type:'Bous mobil', coverage:'Nasyonal', api:'API Natcash Business', note:'Bous riral ki ap grandi; kanal altènatif.' },
@@ -471,7 +460,6 @@
         status_pending:'PENDIENTE', status_paid:'PAGADO', status_failed:'FALLIDO', status_success:'ÉXITO',
         activity_register:'Beneficiario registrado', activity_demo:'5 beneficiarios demo cargados', activity_disburse:'Ejecución de desembolso', activity_reconcile:'Conciliación', activity_retry:'Reintento de fallidas',
         confirm_clear:'¿Borrar todos los beneficiarios y transacciones?', alert_no_ben:'No hay beneficiarios registrados. Agregue algunos primero.',
-        alert_unsupported:'El reconocimiento de voz no es compatible con este navegador.',
         providers:[
           { name:'MonCash (Digicel)', icon:'📱', type:'Billetera Móvil', coverage:'Nacional · 30.79% cuota', api:'API MonCash Disbursement', note:'Mayor billetera móvil; se requiere identificación para uso estándar.' },
           { name:'Natcash (Natcom)', icon:'📲', type:'Billetera Móvil', coverage:'Nacional', api:'API Natcash Business', note:'Billetera rural en crecimiento; canal alternativo.' },
@@ -523,7 +511,6 @@
         status_pending:'PENDENTE', status_paid:'PAGO', status_failed:'FALHOU', status_success:'SUCESSO',
         activity_register:'Beneficiário registrado', activity_demo:'5 beneficiários demo carregados', activity_disburse:'Execução de desembolso', activity_reconcile:'Reconciliação', activity_retry:'Repetição de falhas',
         confirm_clear:'Limpar todos os beneficiários e transações?', alert_no_ben:'Nenhum beneficiário registrado. Adicione alguns primeiro.',
-        alert_unsupported:'O reconhecimento de voz não é suportado neste navegador.',
         providers:[
           { name:'MonCash (Digicel)', icon:'📱', type:'Carteira Móvel', coverage:'Nacional · 30,79% participação', api:'API MonCash Disbursement', note:'Maior carteira móvel; documento obrigatório para uso padrão.' },
           { name:'Natcash (Natcom)', icon:'📲', type:'Carteira Móvel', coverage:'Nacional', api:'API Natcash Business', note:'Carteira rural em crescimento; canal alternativo.' },
@@ -549,6 +536,7 @@
 
     function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
 
+    // ---------- RENDER FUNCTIONS ----------
     function logActivity(msg) {
       activity.unshift({ msg, ts: new Date().toISOString() });
       activity = activity.slice(0, 100);
@@ -589,7 +577,8 @@
     }
 
     function statusLabel(s) {
-      if (s === 'PAID' || s === 'SUCCESS') return t('status_paid') === 'PAID' ? 'PAID' : (s === 'PAID' ? t('status_paid') : t('status_success'));
+      if (s === 'PAID') return t('status_paid');
+      if (s === 'SUCCESS') return t('status_success');
       if (s === 'FAILED') return t('status_failed');
       return t('status_pending');
     }
@@ -599,7 +588,7 @@
       $('ben-count-pill').textContent = beneficiaries.length + ' ' + (lang === 'fr' ? 'bénéficiaires' : lang === 'es' ? 'beneficiarios' : lang === 'pt' ? 'beneficiários' : lang === 'ht' ? 'benefisyè' : 'beneficiaries');
       if (!beneficiaries.length) { tb.innerHTML = ''; $('ben-empty').classList.remove('hidden'); return; }
       $('ben-empty').classList.add('hidden');
-      tb.innerHTML = beneficiaries.map((b, i) => {
+      tb.innerHTML = beneficiaries.map((b) => {
         const status = b.status || 'PENDING';
         const color = status === 'PAID' ? 'text-emerald-300' : status === 'FAILED' ? 'text-rose-300' : 'text-amber-300';
         return '<tr>' +
@@ -668,15 +657,18 @@
 
     function applyLanguage() {
       document.documentElement.lang = lang;
+      // translate all [data-i18n] elements
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         const val = t(key);
         if (typeof val === 'string') el.textContent = val;
       });
+      // translate placeholders
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
         el.placeholder = t(key);
       });
+      // re-render dynamic sections in the new language
       renderAlignment();
       renderCompliance();
       renderProviders();
@@ -686,9 +678,12 @@
       renderActivity();
     }
 
-    function refreshAll() { renderKPIs(); renderBenTable(); renderTxTable(); renderActivity(); renderProviders(); renderAlignment(); renderCompliance(); }
+    function refreshAll() {
+      renderKPIs(); renderBenTable(); renderTxTable(); renderActivity();
+      renderProviders(); renderAlignment(); renderCompliance();
+    }
 
-    // ---- Beneficiaries ----
+    // ---------- BENEFICIARIES ----------
     $('ben-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const noid = $('ben-noid').checked;
@@ -728,7 +723,7 @@
       refreshAll();
     });
 
-    // ---- Disbursement ----
+    // ---------- DISBURSEMENT ----------
     function simulateStatus(provider) {
       const p = provider === 'CashInEnvelope' ? 0.8 : 0.92;
       return Math.random() < p ? 'SUCCESS' : 'FAILED';
@@ -768,7 +763,7 @@
       a.click();
     });
 
-    // ---- Reconciliation ----
+    // ---------- RECONCILIATION ----------
     $('btn-reconcile').addEventListener('click', () => {
       let flipped = 0;
       transactions.forEach(tx => {
@@ -801,7 +796,7 @@
       refreshAll();
     });
 
-    // ---- Tabs ----
+    // ---------- TABS ----------
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-cyan-400','text-slate-950'); b.classList.add('text-slate-300'); });
@@ -811,14 +806,14 @@
       });
     });
 
-    // ---- Language selector ----
+    // ---------- LANGUAGE ----------
     $('lang-select').addEventListener('change', (e) => {
       lang = e.target.value;
       localStorage.setItem('jcsp_lang', lang);
       applyLanguage();
     });
 
-    // ---- Init ----
+    // ---------- INIT ----------
     $('lang-select').value = lang;
     applyLanguage();
     refreshAll();
