@@ -23,11 +23,12 @@
     ::-webkit-scrollbar-track{background:#070b14}
     ::-webkit-scrollbar-thumb{background:#1e293b;border-radius:999px}
     input,select,textarea { color-scheme: dark; }
+    /* Debug indicator */
+    #lang-indicator { transition: all .2s; }
   </style>
 </head>
 <body class="grid-bg min-h-screen flex flex-col">
 
-  <!-- HEADER -->
   <header class="sticky top-0 z-30 glass border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -38,6 +39,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap text-[11px]">
+        <span id="lang-indicator" class="px-2 py-1 rounded-lg bg-slate-800 text-cyan-300 border border-cyan-500/40 font-bold mono">EN</span>
         <select id="lang-select" aria-label="Language" class="px-2.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-400/50 focus:outline-none focus:border-cyan-300 cursor-pointer">
           <option value="en">🇺🇸 English</option>
           <option value="fr">🇫🇷 Français</option>
@@ -52,7 +54,6 @@
     </div>
   </header>
 
-  <!-- NAV TABS -->
   <nav class="glass border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-1 py-2" id="tabs">
       <button data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950"><span data-i18n="tab_dashboard"></span></button>
@@ -66,7 +67,6 @@
 
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
 
-    <!-- DASHBOARD TAB -->
     <section id="tab-dashboard" class="tab-panel space-y-5">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="kpi_ben"></div><div id="kpi-ben" class="mono text-2xl sm:text-3xl font-black text-cyan-300 mt-1">0</div><div class="text-[11px] text-emerald-300 mt-0.5" data-i18n="kpi_ben_sub"></div></div>
@@ -95,7 +95,6 @@
         <div id="activity-log" class="space-y-1.5 text-xs max-h-64 overflow-y-auto mono"></div>
       </div>
 
-      <!-- DEVELOPER & OWNER CARD -->
       <div class="glass rounded-2xl p-5 border border-cyan-500/30 glow">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-4">
@@ -116,7 +115,6 @@
       </div>
     </section>
 
-    <!-- BENEFICIARIES TAB -->
     <section id="tab-beneficiaries" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -126,7 +124,6 @@
           </div>
           <span id="ben-count-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"></span>
         </div>
-
         <form id="ben-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
           <input id="ben-name" required data-i18n-placeholder="ph_name" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
           <input id="ben-phone" required data-i18n-placeholder="ph_phone" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
@@ -149,7 +146,6 @@
           </div>
         </form>
       </div>
-
       <div class="glass rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-xs">
@@ -171,7 +167,6 @@
       </div>
     </section>
 
-    <!-- DISBURSE TAB -->
     <section id="tab-disburse" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5 space-y-3">
         <h2 class="text-sm font-extrabold text-white" data-i18n="disburse_title"></h2>
@@ -183,7 +178,6 @@
         </div>
         <div id="disburse-summary" class="text-xs text-slate-300 bg-slate-900/70 border border-slate-800 rounded-xl p-3 hidden"></div>
       </div>
-
       <div class="glass rounded-2xl overflow-hidden">
         <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
           <h3 class="text-xs font-extrabold text-white uppercase tracking-wider" data-i18n="ledger_title"></h3>
@@ -208,7 +202,6 @@
       </div>
     </section>
 
-    <!-- PROVIDERS TAB -->
     <section id="tab-providers" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5">
         <h2 class="text-sm font-extrabold text-white" data-i18n="providers_title"></h2>
@@ -217,7 +210,6 @@
       </div>
     </section>
 
-    <!-- RECONCILE TAB -->
     <section id="tab-reconcile" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -234,7 +226,6 @@
       </div>
     </section>
 
-    <!-- COMPLIANCE TAB -->
     <section id="tab-compliance" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5 space-y-3">
         <h2 class="text-sm font-extrabold text-white" data-i18n="compliance_title"></h2>
@@ -243,7 +234,6 @@
         <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs" data-i18n="open_iom"></a>
       </div>
     </section>
-
   </main>
 
   <footer class="glass border-t border-slate-800 mt-6">
@@ -262,561 +252,577 @@
   </footer>
 
   <script>
-    // ============================================================
-    // TRANSLATIONS
-    // ============================================================
-    const I18N = {
-      en: {
-        brand_title:'JARVIS CASH DISBURSEMENT SP',
-        brand_subtitle:'Mobile Payment Service Provider Platform · Built for IOM Haiti Cash Transfer Programs',
-        tender_pill:'🟢 Tender: IOM HT · Deadline 21 Jan 2027',
-        iom_link:'↗ IOM Procurement Page',
-        tab_dashboard:'📊 Dashboard', tab_beneficiaries:'👥 Beneficiary Registry', tab_disburse:'💸 Bulk Disbursement', tab_providers:'🏦 Haitian Providers', tab_reconcile:'🔄 Reconciliation', tab_compliance:'🛡️ Compliance',
-        kpi_ben:'Beneficiaries', kpi_ben_sub:'Registered households',
-        kpi_htg:'Disbursed (HTG)', kpi_htg_sub:'Total transferred value',
-        kpi_tx:'Transactions', kpi_tx_ok:'successful',
-        kpi_rate:'Success Rate', kpi_rate_sub:'Completed / total',
-        provider_bars_title:'Disbursement by Provider Channel', htg_value:'HTG VALUE',
-        alignment_title:'IOM Tender Alignment',
-        alignment_items:['✅ Multi-provider long-term agreement (LTA) ready','✅ Beneficiary data management & deduplication','✅ ID-free verification via token / coupon','✅ SMS notifications (FR / HT / EN)','✅ Real-time monitoring & daily reconciliation','✅ Cash-in-envelope & OTC agent fallback','✅ AML/CFT audit trail'],
-        open_iom:'↗ Open IOM Haiti Procurement',
-        recent_activity:'Recent Activity',
-        ben_title:'Beneficiary Registry', ben_subtitle:'Register households — supports ID-free entry via unique token/coupon.',
-        ph_name:'Full name', ph_phone:'Phone (e.g. 5093xxxxxxx)', ph_dept:'Department (e.g. Ouest)', ph_amount:'Default amount (HTG)',
-        no_id_label:'No ID (token/coupon)', btn_register:'➕ Register Beneficiary', btn_demo:'🌱 Load Demo (5)', btn_clear:'🗑 Clear',
-        th_name:'Name', th_phone:'Phone', th_dept:'Dept', th_provider:'Provider', th_token:'Token', th_amount:'Default (HTG)', th_status:'Status',
-        ben_empty:'No beneficiaries yet. Register one above or load the demo set.',
-        disburse_title:'Bulk Disbursement Engine', disburse_subtitle:'Select beneficiaries (or all), choose a cycle label, and run a simulated multi-provider disbursement.',
-        ph_cycle:'Cycle label', ph_cycle_amount:'Amount per household (HTG)', btn_disburse_all:'💸 Disburse to All Beneficiaries',
-        ledger_title:'Transaction Ledger', btn_export_csv:'⬇ Export CSV', th_ref:'Ref', th_beneficiary:'Beneficiary', th_amount_htg:'Amount (HTG)', th_time:'Time', tx_empty:'No transactions yet. Run a disbursement above.',
-        providers_title:'Integrated Haitian Mobile Payment Providers', providers_subtitle:'Multi-provider LTA model — IOM requires nationwide coverage, ID-free fallback, and reconciliation across channels.',
-        reconcile_title:'Daily Reconciliation', reconcile_subtitle:'Simulates provider confirmation callbacks and flags failed transactions for retry.',
-        btn_reconcile:'🔄 Run Reconciliation', btn_retry_failed:'↻ Retry Failed',
-        compliance_title:'IOM Proposal Compliance Checklist', compliance_subtitle:'What the applying entity must provide alongside this platform.',
-        comp_legal_title:'Legal & Financial',
-        comp_legal_items:['Haitian business registration (NIF, patente)','Audited financial statements (last 2–3 years)','Bank guarantee / proof of liquidity','Tax compliance certificate'],
-        comp_reg_title:'Regulatory & Technical',
-        comp_reg_items:['BRH payment service provider license (or partnership with a licensed PSP)','AML/CFT policy + KYC on agents','Data protection & beneficiary consent policy','API integration with MonCash / Natcash / KESPAM'],
-        comp_cov_title:'Coverage & Operations',
-        comp_cov_items:['Nationwide agent network (incl. rural departments)','Liquidity management for OTC / Cash-in-Envelope','SMS notification capability (FR / HT / EN)','Field training & beneficiary helpdesk'],
-        comp_sub_title:'Submission',
-        comp_sub_items:['Technical proposal (platform demo + architecture)','Financial proposal (fees per transaction)','Past performance references','Submit before 21 January 2027 via IOM Haiti procurement'],
-        footer_text:'Jarvis Cash Disbursement SP', footer_built:'Built by Gesner Deslandes — Software Developer, Jarvis Global Technology Company',
-        dev_card_title:'Developer & Owner', dev_card_role:'Software Developer — Jarvis Global Technology Company', dev_card_sub:'Founder & Engineer-in-Chief · GlobalInternet.py',
-        no_activity:'No activity yet.', no_disbursements:'No successful disbursements yet.',
-        status_pending:'PENDING', status_paid:'PAID', status_failed:'FAILED', status_success:'SUCCESS',
-        activity_register:'Registered beneficiary', activity_demo:'Loaded 5 demo beneficiaries', activity_disburse:'Disbursement run', activity_reconcile:'Reconciliation', activity_retry:'Retry failed',
-        confirm_clear:'Clear all beneficiaries and transactions?', alert_no_ben:'No beneficiaries registered. Add some first.',
-        providers:[
-          { name:'MonCash (Digicel)', icon:'📱', type:'Mobile Wallet', coverage:'Nationwide · 30.79% share', api:'MonCash Disbursement API', note:'Largest mobile wallet; full ID required for standard use.' },
-          { name:'Natcash (Natcom)', icon:'📲', type:'Mobile Wallet', coverage:'Nationwide', api:'Natcash Business API', note:'Growing rural wallet; alternative channel.' },
-          { name:'KESPAM', icon:'🏦', type:'Payment / MFI', coverage:'Nationwide · 32.00% share', api:'KESPAM Agent Network', note:'Strong field/OTC cash-out network.' },
-          { name:'Le Levier', icon:'🤝', type:'Microfinance', coverage:'National MFI', api:'Le Levier Branch/Agent', note:'OTC & branch disbursement.' },
-          { name:'Western Union', icon:'🌍', type:'Global Transfer', coverage:'Global', api:'WU Payout API', note:'Fallback for remote / no-phone beneficiaries.' },
-          { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transfer', coverage:'Global', api:'Payout Rails', note:'Cross-border & diaspora-linked fallback.' },
-          { name:'Cash-in-Envelope', icon:'💵', type:'Field Cash', coverage:'Field Ops', api:'Manual + Audit Log', note:'For zero-ID / zero-phone beneficiaries.' }
-        ]
-      },
-      fr: {
-        brand_title:'JARVIS CASH DISBURSEMENT SP',
-        brand_subtitle:'Plateforme de prestataire de services de paiement mobile · Conçue pour les programmes de transferts monétaires de l\'OIM en Haïti',
-        tender_pill:'🟢 Appel d\'offres : OIM HT · Date limite 21 janv. 2027',
-        iom_link:'↗ Page d\'approvisionnement OIM',
-        tab_dashboard:'📊 Tableau de bord', tab_beneficiaries:'👥 Registre des bénéficiaires', tab_disburse:'💸 Décaissement groupé', tab_providers:'🏦 Fournisseurs haïtiens', tab_reconcile:'🔄 Réconciliation', tab_compliance:'🛡️ Conformité',
-        kpi_ben:'Bénéficiaires', kpi_ben_sub:'Ménages enregistrés',
-        kpi_htg:'Décaissé (HTG)', kpi_htg_sub:'Valeur totale transférée',
-        kpi_tx:'Transactions', kpi_tx_ok:'réussies',
-        kpi_rate:'Taux de réussite', kpi_rate_sub:'Terminées / total',
-        provider_bars_title:'Décaissement par canal fournisseur', htg_value:'VALEUR HTG',
-        alignment_title:'Alignement avec l\'appel d\'offres OIM',
-        alignment_items:['✅ Accord à long terme multi-fournisseurs (LTA) prêt','✅ Gestion et déduplication des données bénéficiaires','✅ Vérification sans pièce d\'identité via jeton / coupon','✅ Notifications SMS (FR / HT / EN)','✅ Suivi en temps réel et réconciliation quotidienne','✅ Solution de repli espèces sous enveloppe et agents OTC','✅ Piste d\'audit AML/CFT'],
-        open_iom:'↗ Ouvrir la page OIM Haïti',
-        recent_activity:'Activité récente',
-        ben_title:'Registre des bénéficiaires', ben_subtitle:'Enregistrez les ménages — prise en charge sans pièce d\'identité via jeton/coupon unique.',
-        ph_name:'Nom complet', ph_phone:'Téléphone (ex. 5093xxxxxxx)', ph_dept:'Département (ex. Ouest)', ph_amount:'Montant par défaut (HTG)',
-        no_id_label:'Sans pièce d\'identité (jeton/coupon)', btn_register:'➕ Enregistrer le bénéficiaire', btn_demo:'🌱 Charger démo (5)', btn_clear:'🗑 Effacer',
-        th_name:'Nom', th_phone:'Téléphone', th_dept:'Département', th_provider:'Fournisseur', th_token:'Jeton', th_amount:'Défaut (HTG)', th_status:'Statut',
-        ben_empty:'Aucun bénéficiaire pour le moment. Enregistrez-en un ci-dessus ou chargez la démo.',
-        disburse_title:'Moteur de décaissement groupé', disburse_subtitle:'Sélectionnez les bénéficiaires (ou tous), choisissez un libellé de cycle et lancez un décaissement multi-fournisseurs simulé.',
-        ph_cycle:'Libellé du cycle', ph_cycle_amount:'Montant par ménage (HTG)', btn_disburse_all:'💸 Décaisser à tous les bénéficiaires',
-        ledger_title:'Registre des transactions', btn_export_csv:'⬇ Exporter CSV', th_ref:'Réf', th_beneficiary:'Bénéficiaire', th_amount_htg:'Montant (HTG)', th_time:'Heure', tx_empty:'Aucune transaction pour le moment. Lancez un décaissement ci-dessus.',
-        providers_title:'Fournisseurs haïtiens de paiement mobile intégrés', providers_subtitle:'Modèle LTA multi-fournisseurs — l\'OIM exige une couverture nationale, une solution sans pièce d\'identité et une réconciliation multi-canaux.',
-        reconcile_title:'Réconciliation quotidienne', reconcile_subtitle:'Simule les rappels de confirmation des fournisseurs et signale les transactions échouées pour nouvel essai.',
-        btn_reconcile:'🔄 Lancer la réconciliation', btn_retry_failed:'↻ Réessayer les échecs',
-        compliance_title:'Liste de conformité pour la proposition OIM', compliance_subtitle:'Ce que l\'entité soumissionnaire doit fournir en plus de cette plateforme.',
-        comp_legal_title:'Juridique & Financier',
-        comp_legal_items:['Enregistrement commercial haïtien (NIF, patente)','États financiers audités (2–3 dernières années)','Garantie bancaire / preuve de liquidité','Certificat de conformité fiscale'],
-        comp_reg_title:'Réglementaire & Technique',
-        comp_reg_items:['Licence BRH de prestataire de services de paiement (ou partenariat avec un PSP agréé)','Politique AML/CFT + KYC sur les agents','Politique de protection des données et consentement des bénéficiaires','Intégration API avec MonCash / Natcash / KESPAM'],
-        comp_cov_title:'Couverture & Opérations',
-        comp_cov_items:['Réseau d\'agents national (y compris départements ruraux)','Gestion de liquidité pour OTC / espèces sous enveloppe','Capacité de notification SMS (FR / HT / EN)','Formation terrain et centre d\'aide aux bénéficiaires'],
-        comp_sub_title:'Soumission',
-        comp_sub_items:['Proposition technique (démo plateforme + architecture)','Proposition financière (frais par transaction)','Références de performances passées','Soumettre avant le 21 janvier 2027 via l\'OIM Haïti'],
-        footer_text:'Jarvis Cash Disbursement SP', footer_built:'Développé par Gesner Deslandes — Développeur de logiciels, Jarvis Global Technology Company',
-        dev_card_title:'Développeur & Propriétaire', dev_card_role:'Développeur de logiciels — Jarvis Global Technology Company', dev_card_sub:'Fondateur & Ingénieur en chef · GlobalInternet.py',
-        no_activity:'Aucune activité pour le moment.', no_disbursements:'Aucun décaissement réussi pour le moment.',
-        status_pending:'EN ATTENTE', status_paid:'PAYÉ', status_failed:'ÉCHOUÉ', status_success:'SUCCÈS',
-        activity_register:'Bénéficiaire enregistré', activity_demo:'5 bénéficiaires de démo chargés', activity_disburse:'Exécution du décaissement', activity_reconcile:'Réconciliation', activity_retry:'Nouvel essai des échecs',
-        confirm_clear:'Effacer tous les bénéficiaires et transactions ?', alert_no_ben:'Aucun bénéficiaire enregistré. Ajoutez-en d\'abord.',
-        providers:[
-          { name:'MonCash (Digicel)', icon:'📱', type:'Portefeuille mobile', coverage:'National · 30,79 % de part', api:'API MonCash Disbursement', note:'Plus grand portefeuille mobile ; pièce d\'identité requise pour usage standard.' },
-          { name:'Natcash (Natcom)', icon:'📲', type:'Portefeuille mobile', coverage:'National', api:'API Natcash Business', note:'Portefeuille rural en croissance ; canal alternatif.' },
-          { name:'KESPAM', icon:'🏦', type:'Paiement / IMF', coverage:'National · 32,00 % de part', api:'Réseau d\'agents KESPAM', note:'Solide réseau de retrait terrain/OTC.' },
-          { name:'Le Levier', icon:'🤝', type:'Microfinance', coverage:'IMF nationale', api:'Agence/Agent Le Levier', note:'Décaissement OTC et en agence.' },
-          { name:'Western Union', icon:'🌍', type:'Transfert mondial', coverage:'Mondial', api:'API WU Payout', note:'Solution de repli pour bénéficiaires éloignés / sans téléphone.' },
-          { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transfert', coverage:'Mondial', api:'Rails de paiement', note:'Repli transfrontalier et lié à la diaspora.' },
-          { name:'Espèces sous enveloppe', icon:'💵', type:'Espèces terrain', coverage:'Opérations terrain', api:'Manuel + journal d\'audit', note:'Pour bénéficiaires sans pièce d\'identité / sans téléphone.' }
-        ]
-      },
-      ht: {
-        brand_title:'JARVIS CASH DISBURSEMENT SP',
-        brand_subtitle:'Platfòm Founisè Sèvis Peman Mobil · Konstwi pou pwogram transfè lajan OIM an Ayiti',
-        tender_pill:'🟢 Apèl OIM HT · Dat limit 21 janv. 2027',
-        iom_link:'↗ Paj Akizisyon OIM',
-        tab_dashboard:'📊 Tablo bò', tab_beneficiaries:'👥 Rejis Benefisyè', tab_disburse:'💸 Debousman an mas', tab_providers:'🏦 Founisè ayisyen', tab_reconcile:'🔄 Rekonsilyasyon', tab_compliance:'🛡️ Konfòmite',
-        kpi_ben:'Benefisyè', kpi_ben_sub:'Kay anrejistre',
-        kpi_htg:'Debouse (HTG)', kpi_htg_sub:'Valè total transfere',
-        kpi_tx:'Tranzaksyon', kpi_tx_ok:'reisi',
-        kpi_rate:'To siksè', kpi_rate_sub:'Konplete / total',
-        provider_bars_title:'Debousman pa kanal founisè', htg_value:'VALÈ HTG',
-        alignment_title:'Aliyman ak apèl OIM',
-        alignment_items:['✅ Akò alontèm milti-founisè (LTA) pare','✅ Jesyon ak dedoublonman done benefisyè','✅ Verifikasyon san pyès idantite via jeton / koupon','✅ Notifikasyon SMS (FR / HT / EN)','✅ Swivi an tan reyèl ak rekonsilyasyon chak jou','✅ Solisyon ranplasman lajan nan anvlòp ak ajan OTC','✅tras AML/CFT'],
-        open_iom:'↗ Louvri paj OIM Ayiti',
-        recent_activity:'Aktivite resan',
-        ben_title:'Rejis Benefisyè', ben_subtitle:'Anrejistre kay — sipòte antre san pyès idantite via jeton/koupon inik.',
-        ph_name:'Non konplè', ph_phone:'Telefòn (ex. 5093xxxxxxx)', ph_dept:'Depatman (ex. Ouest)', ph_amount:'Montan default (HTG)',
-        no_id_label:'San pyès idantite (jeton/koupon)', btn_register:'➕ Anrejistre Benefisyè', btn_demo:'🌱 Chaje Demo (5)', btn_clear:'🗑 Efase',
-        th_name:'Non', th_phone:'Telefòn', th_dept:'Depatman', th_provider:'Founisè', th_token:'Jeton', th_amount:'Default (HTG)', th_status:'Estati',
-        ben_empty:'Pa gen benefisyè pou kounye a. Anrejistre youn anwo oswa chaje demo a.',
-        disburse_title:'Motè Debousman an Mas', disburse_subtitle:'Chwazi benefisyè (oswa tout), chwazi yon etikèt sik ak lanse yon debousman milti-founisè simulation.',
-        ph_cycle:'Etikèt sik', ph_cycle_amount:'Montan pou chak kay (HTG)', btn_disburse_all:'💸 Debouse pou tout benefisyè',
-        ledger_title:'Rejis Tranzaksyon', btn_export_csv:'⬇ Ekspòte CSV', th_ref:'Ref', th_beneficiary:'Benefisyè', th_amount_htg:'Montan (HTG)', th_time:'Lè', tx_empty:'Pa gen tranzaksyon pou kounye a. Lanse yon debousman anwo.',
-        providers_title:'Founisè ayisyen peman mobil entegre', providers_subtitle:'Modèl LTA milti-founisè — OIM mande kouvèti nasyonal, solisyon san pyès idantite, ak rekonsilyasyon sou plizyè kanal.',
-        reconcile_title:'Rekonsilyasyon chak jou', reconcile_subtitle:'Simile rapèl konfimasyon founisè yo epi make tranzaksyon ki echwe pou re-eseye.',
-        btn_reconcile:'🔄 Lanse Rekonsilyasyon', btn_retry_failed:'↻ Re-eseye Echèk yo',
-        compliance_title:'Lis Konfòmite pou Pwopozisyon OIM', compliance_subtitle:'Sa antite ki soumèt la dwe bay ansanm ak platfòm sa a.',
-        comp_legal_title:'Legal & Finansye',
-        comp_legal_items:['Anrejistreman biznis ayisyen (NIF, patant)','Etaz finansye odite (2–3 dènye ane)','Garanti labank / prèv likidite','Sètifika konfòmite taks'],
-        comp_reg_title:'Regilasyon & Teknik',
-        comp_reg_items:['Lisans BRH pou founisè sèvis peman (oswa patenarya ak yon PSP ki gen lisans)','Politik AML/CFT + KYC sou ajan yo','Politik pwoteksyon done ak konsantman benefisyè','Entegrasyon API ak MonCash / Natcash / KESPAM'],
-        comp_cov_title:'Kouvèti & Operasyon',
-        comp_cov_items:['Rezo ajan nasyonal (ansanm ak depatman riral yo)','Jesyon likidite pou OTC / lajan nan anvlòp','Kapasite notifikasyon SMS (FR / HT / EN)','Fòmasyon teren ak sèvis èd pou benefisyè'],
-        comp_sub_title:'Soumisyon',
-        comp_sub_items:['Pwopozisyon teknik (demo platfòm + achitèk)','Pwopozisyon finansye (frè pa tranzaksyon)','Referans pèfòmans ki pase','Soumèt anvan 21 janvye 2027 via OIM Ayiti'],
-        footer_text:'Jarvis Cash Disbursement SP', footer_built:'Konstwi pa Gesner Deslandes — Devlopè lojisyèl, Jarvis Global Technology Company',
-        dev_card_title:'Devlopè & Pwopriyetè', dev_card_role:'Devlopè lojisyèl — Jarvis Global Technology Company', dev_card_sub:'Fondatè & Enjenyè an Chèf · GlobalInternet.py',
-        no_activity:'Pa gen aktivite pou kounye a.', no_disbursements:'Pa gen debousman ki reisi pou kounye a.',
-        status_pending:'AN TANT', status_paid:'PEYE', status_failed:'ECHWE', status_success:'SIKSÈ',
-        activity_register:'Benefisyè anrejistre', activity_demo:'5 benefisyè demo chaje', activity_disburse:'Ekzekisyon debousman', activity_reconcile:'Rekonsilyasyon', activity_retry:'Re-eseye echèk yo',
-        confirm_clear:'Efase tout benefisyè ak tranzaksyon yo?', alert_no_ben:'Pa gen benefisyè ki anrejistre. Ajoute kèk anvan.',
-        providers:[
-          { name:'MonCash (Digicel)', icon:'📱', type:'Bous mobil', coverage:'Nasyonal · 30.79% pati', api:'API MonCash Disbursement', note:'Pi gwo bous mobil; pyès idantite obligatwa pou itilizasyon estanda.' },
-          { name:'Natcash (Natcom)', icon:'📲', type:'Bous mobil', coverage:'Nasyonal', api:'API Natcash Business', note:'Bous riral ki ap grandi; kanal altènatif.' },
-          { name:'KESPAM', icon:'🏦', type:'Peman / IMF', coverage:'Nasyonal · 32.00% pati', api:'Rezo Ajan KESPAM', note:'Rezo solid pou retire lajan sou teren/OTC.' },
-          { name:'Le Levier', icon:'🤝', type:'Mikwofinans', coverage:'IMF nasyonal', api:'Branch/Ajan Le Levier', note:'Debousman OTC ak nan branch.' },
-          { name:'Western Union', icon:'🌍', type:'Transfè mondyal', coverage:'Mondyal', api:'API WU Payout', note:'Solisyon ranplasman pou benefisyè aleka / san telefòn.' },
-          { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transfè', coverage:'Mondyal', api:'Rails peman', note:'Ranplasman transfontyè ak dyaspora.' },
-          { name:'Lajan nan Anvlòp', icon:'💵', type:'Lajan teren', coverage:'Operasyon teren', api:'Manyèl + jounal odit', note:'Pou benefisyè san pyès idantite / san telefòn.' }
-        ]
-      },
-      es: {
-        brand_title:'JARVIS CASH DISBURSEMENT SP',
-        brand_subtitle:'Plataforma de Proveedor de Servicios de Pago Móvil · Creada para los Programas de Transferencias Monetarias de OIM Haití',
-        tender_pill:'🟢 Licitación: OIM HT · Fecha límite 21 ene 2027',
-        iom_link:'↗ Página de Adquisiciones OIM',
-        tab_dashboard:'📊 Panel', tab_beneficiaries:'👥 Registro de Beneficiarios', tab_disburse:'💸 Desembolso Masivo', tab_providers:'🏦 Proveedores Haitianos', tab_reconcile:'🔄 Conciliación', tab_compliance:'🛡️ Cumplimiento',
-        kpi_ben:'Beneficiarios', kpi_ben_sub:'Hogares registrados',
-        kpi_htg:'Desembolsado (HTG)', kpi_htg_sub:'Valor total transferido',
-        kpi_tx:'Transacciones', kpi_tx_ok:'exitosas',
-        kpi_rate:'Tasa de Éxito', kpi_rate_sub:'Completadas / total',
-        provider_bars_title:'Desembolso por Canal de Proveedor', htg_value:'VALOR HTG',
-        alignment_title:'Alineación con la Licitación OIM',
-        alignment_items:['✅ Acuerdo a largo plazo multi-proveedor (LTA) listo','✅ Gestión y deduplicación de datos de beneficiarios','✅ Verificación sin identificación vía token / cupón','✅ Notificaciones SMS (FR / HT / EN)','✅ Monitoreo en tiempo real y conciliación diaria','✅ Respaldo de efectivo en sobre y agentes OTC','✅ Rastro de auditoría AML/CFT'],
-        open_iom:'↗ Abrir Página OIM Haití',
-        recent_activity:'Actividad Reciente',
-        ben_title:'Registro de Beneficiarios', ben_subtitle:'Registre hogares — admite entrada sin identificación vía token/cupón único.',
-        ph_name:'Nombre completo', ph_phone:'Teléfono (ej. 5093xxxxxxx)', ph_dept:'Departamento (ej. Ouest)', ph_amount:'Monto predeterminado (HTG)',
-        no_id_label:'Sin identificación (token/cupón)', btn_register:'➕ Registrar Beneficiario', btn_demo:'🌱 Cargar Demo (5)', btn_clear:'🗑 Limpiar',
-        th_name:'Nombre', th_phone:'Teléfono', th_dept:'Departamento', th_provider:'Proveedor', th_token:'Token', th_amount:'Predeterminado (HTG)', th_status:'Estado',
-        ben_empty:'Aún no hay beneficiarios. Registre uno arriba o cargue la demo.',
-        disburse_title:'Motor de Desembolso Masivo', disburse_subtitle:'Seleccione beneficiarios (o todos), elija una etiqueta de ciclo y ejecute un desembolso multi-proveedor simulado.',
-        ph_cycle:'Etiqueta de ciclo', ph_cycle_amount:'Monto por hogar (HTG)', btn_disburse_all:'💸 Desembolsar a Todos los Beneficiarios',
-        ledger_title:'Libro de Transacciones', btn_export_csv:'⬇ Exportar CSV', th_ref:'Ref', th_beneficiary:'Beneficiario', th_amount_htg:'Monto (HTG)', th_time:'Hora', tx_empty:'Aún no hay transacciones. Ejecute un desembolso arriba.',
-        providers_title:'Proveedores Haitianos de Pago Móvil Integrados', providers_subtitle:'Modelo LTA multi-proveedor — OIM exige cobertura nacional, respaldo sin identificación y conciliación multicanal.',
-        reconcile_title:'Conciliación Diaria', reconcile_subtitle:'Simula callbacks de confirmación del proveedor y marca transacciones fallidas para reintento.',
-        btn_reconcile:'🔄 Ejecutar Conciliación', btn_retry_failed:'↻ Reintentar Fallidas',
-        compliance_title:'Lista de Cumplimiento para la Propuesta OIM', compliance_subtitle:'Lo que la entidad solicitante debe proporcionar junto con esta plataforma.',
-        comp_legal_title:'Legal y Financiero',
-        comp_legal_items:['Registro comercial haitiano (NIF, patente)','Estados financieros auditados (últimos 2–3 años)','Garantía bancaria / prueba de liquidez','Certificado de cumplimiento fiscal'],
-        comp_reg_title:'Regulatorio y Técnico',
-        comp_reg_items:['Licencia BRH de proveedor de servicios de pago (o alianza con un PSP con licencia)','Política AML/CFT + KYC sobre agentes','Política de protección de datos y consentimiento de beneficiarios','Integración API con MonCash / Natcash / KESPAM'],
-        comp_cov_title:'Cobertura y Operaciones',
-        comp_cov_items:['Red de agentes nacional (incluidos departamentos rurales)','Gestión de liquidez para OTC / efectivo en sobre','Capacidad de notificación SMS (FR / HT / EN)','Capacitación de campo y mesa de ayuda al beneficiario'],
-        comp_sub_title:'Presentación',
-        comp_sub_items:['Propuesta técnica (demo de plataforma + arquitectura)','Propuesta financiera (tarifas por transacción)','Referencias de desempeño pasado','Enviar antes del 21 de enero de 2027 vía OIM Haití'],
-        footer_text:'Jarvis Cash Disbursement SP', footer_built:'Creado por Gesner Deslandes — Desarrollador de Software, Jarvis Global Technology Company',
-        dev_card_title:'Desarrollador y Propietario', dev_card_role:'Desarrollador de Software — Jarvis Global Technology Company', dev_card_sub:'Fundador e Ingeniero Jefe · GlobalInternet.py',
-        no_activity:'Aún no hay actividad.', no_disbursements:'Aún no hay desembolsos exitosos.',
-        status_pending:'PENDIENTE', status_paid:'PAGADO', status_failed:'FALLIDO', status_success:'ÉXITO',
-        activity_register:'Beneficiario registrado', activity_demo:'5 beneficiarios demo cargados', activity_disburse:'Ejecución de desembolso', activity_reconcile:'Conciliación', activity_retry:'Reintento de fallidas',
-        confirm_clear:'¿Borrar todos los beneficiarios y transacciones?', alert_no_ben:'No hay beneficiarios registrados. Agregue algunos primero.',
-        providers:[
-          { name:'MonCash (Digicel)', icon:'📱', type:'Billetera Móvil', coverage:'Nacional · 30.79% cuota', api:'API MonCash Disbursement', note:'Mayor billetera móvil; se requiere identificación para uso estándar.' },
-          { name:'Natcash (Natcom)', icon:'📲', type:'Billetera Móvil', coverage:'Nacional', api:'API Natcash Business', note:'Billetera rural en crecimiento; canal alternativo.' },
-          { name:'KESPAM', icon:'🏦', type:'Pago / IMF', coverage:'Nacional · 32.00% cuota', api:'Red de Agentes KESPAM', note:'Fuerte red de retiro en campo/OTC.' },
-          { name:'Le Levier', icon:'🤝', type:'Microfinanzas', coverage:'IMF nacional', api:'Sucursal/Agente Le Levier', note:'Desembolso OTC y en sucursal.' },
-          { name:'Western Union', icon:'🌍', type:'Transferencia Global', coverage:'Global', api:'API WU Payout', note:'Respaldo para beneficiarios remotos / sin teléfono.' },
-          { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transferencia', coverage:'Global', api:'Rieles de Pago', note:'Respaldo transfronterizo y vinculado a la diáspora.' },
-          { name:'Efectivo en Sobre', icon:'💵', type:'Efectivo de Campo', coverage:'Operaciones de Campo', api:'Manual + Registro de Auditoría', note:'Para beneficiarios sin identificación / sin teléfono.' }
-        ]
-      },
-      pt: {
-        brand_title:'JARVIS CASH DISBURSEMENT SP',
-        brand_subtitle:'Plataforma de Provedor de Serviços de Pagamento Móvel · Criada para os Programas de Transferência Monetária da OIM Haiti',
-        tender_pill:'🟢 Licitação: OIM HT · Prazo 21 jan 2027',
-        iom_link:'↗ Página de Aquisições da OIM',
-        tab_dashboard:'📊 Painel', tab_beneficiaries:'👥 Registro de Beneficiários', tab_disburse:'💸 Desembolso em Massa', tab_providers:'🏦 Provedores Haitianos', tab_reconcile:'🔄 Reconciliação', tab_compliance:'🛡️ Conformidade',
-        kpi_ben:'Beneficiários', kpi_ben_sub:'Famílias registradas',
-        kpi_htg:'Desembolsado (HTG)', kpi_htg_sub:'Valor total transferido',
-        kpi_tx:'Transações', kpi_tx_ok:'bem-sucedidas',
-        kpi_rate:'Taxa de Sucesso', kpi_rate_sub:'Concluídas / total',
-        provider_bars_title:'Desembolso por Canal de Provedor', htg_value:'VALOR HTG',
-        alignment_title:'Alinhamento com a Licitação da OIM',
-        alignment_items:['✅ Acordo de longo prazo multi-provedor (LTA) pronto','✅ Gestão e deduplicação de dados de beneficiários','✅ Verificação sem documento via token / cupom','✅ Notificações SMS (FR / HT / EN)','✅ Monitoramento em tempo real e reconciliação diária','✅ Reserva de dinheiro em envelope e agentes OTC','✅ Trilha de auditoria AML/CFT'],
-        open_iom:'↗ Abrir Página da OIM Haiti',
-        recent_activity:'Atividade Recente',
-        ben_title:'Registro de Beneficiários', ben_subtitle:'Registre famílias — suporta entrada sem documento via token/cupom único.',
-        ph_name:'Nome completo', ph_phone:'Telefone (ex. 5093xxxxxxx)', ph_dept:'Departamento (ex. Ouest)', ph_amount:'Valor padrão (HTG)',
-        no_id_label:'Sem documento (token/cupom)', btn_register:'➕ Registrar Beneficiário', btn_demo:'🌱 Carregar Demo (5)', btn_clear:'🗑 Limpar',
-        th_name:'Nome', th_phone:'Telefone', th_dept:'Departamento', th_provider:'Provedor', th_token:'Token', th_amount:'Padrão (HTG)', th_status:'Status',
-        ben_empty:'Nenhum beneficiário ainda. Registre um acima ou carregue a demo.',
-        disburse_title:'Motor de Desembolso em Massa', disburse_subtitle:'Selecione beneficiários (ou todos), escolha um rótulo de ciclo e execute um desembolso multi-provedor simulado.',
-        ph_cycle:'Rótulo do ciclo', ph_cycle_amount:'Valor por família (HTG)', btn_disburse_all:'💸 Desembolsar para Todos os Beneficiários',
-        ledger_title:'Livro de Transações', btn_export_csv:'⬇ Exportar CSV', th_ref:'Ref', th_beneficiary:'Beneficiário', th_amount_htg:'Valor (HTG)', th_time:'Hora', tx_empty:'Nenhuma transação ainda. Execute um desembolso acima.',
-        providers_title:'Provedores Haitianos de Pagamento Móvel Integrados', providers_subtitle:'Modelo LTA multi-provedor — a OIM exige cobertura nacional, reserva sem documento e reconciliação multicanal.',
-        reconcile_title:'Reconciliação Diária', reconcile_subtitle:'Simula callbacks de confirmação do provedor e sinaliza transações falhas para nova tentativa.',
-        btn_reconcile:'🔄 Executar Reconciliação', btn_retry_failed:'↻ Repetir Falhas',
-        compliance_title:'Lista de Conformidade para a Proposta da OIM', compliance_subtitle:'O que a entidade solicitante deve fornecer junto com esta plataforma.',
-        comp_legal_title:'Legal e Financeiro',
-        comp_legal_items:['Registro comercial haitiano (NIF, patente)','Demonstrações financeiras auditadas (últimos 2–3 anos)','Garantia bancária / prova de liquidez','Certificado de conformidade fiscal'],
-        comp_reg_title:'Regulatório e Técnico',
-        comp_reg_items:['Licença BRH de provedor de serviços de pagamento (ou parceria com um PSP licenciado)','Política AML/CFT + KYC sobre agentes','Política de proteção de dados e consentimento do beneficiário','Integração API com MonCash / Natcash / KESPAM'],
-        comp_cov_title:'Cobertura e Operações',
-        comp_cov_items:['Rede de agentes nacional (incluindo departamentos rurais)','Gestão de liquidez para OTC / dinheiro em envelope','Capacidade de notificação SMS (FR / HT / EN)','Treinamento de campo e central de ajuda ao beneficiário'],
-        comp_sub_title:'Submissão',
-        comp_sub_items:['Proposta técnica (demo da plataforma + arquitetura)','Proposta financeira (taxas por transação)','Referências de desempenho passado','Enviar antes de 21 de janeiro de 2027 via OIM Haiti'],
-        footer_text:'Jarvis Cash Disbursement SP', footer_built:'Criado por Gesner Deslandes — Desenvolvedor de Software, Jarvis Global Technology Company',
-        dev_card_title:'Desenvolvedor e Proprietário', dev_card_role:'Desenvolvedor de Software — Jarvis Global Technology Company', dev_card_sub:'Fundador e Engenheiro-Chefe · GlobalInternet.py',
-        no_activity:'Nenhuma atividade ainda.', no_disbursements:'Nenhum desembolso bem-sucedido ainda.',
-        status_pending:'PENDENTE', status_paid:'PAGO', status_failed:'FALHOU', status_success:'SUCESSO',
-        activity_register:'Beneficiário registrado', activity_demo:'5 beneficiários demo carregados', activity_disburse:'Execução de desembolso', activity_reconcile:'Reconciliação', activity_retry:'Repetição de falhas',
-        confirm_clear:'Limpar todos os beneficiários e transações?', alert_no_ben:'Nenhum beneficiário registrado. Adicione alguns primeiro.',
-        providers:[
-          { name:'MonCash (Digicel)', icon:'📱', type:'Carteira Móvel', coverage:'Nacional · 30,79% participação', api:'API MonCash Disbursement', note:'Maior carteira móvel; documento obrigatório para uso padrão.' },
-          { name:'Natcash (Natcom)', icon:'📲', type:'Carteira Móvel', coverage:'Nacional', api:'API Natcash Business', note:'Carteira rural em crescimento; canal alternativo.' },
-          { name:'KESPAM', icon:'🏦', type:'Pagamento / IMF', coverage:'Nacional · 32,00% participação', api:'Rede de Agentes KESPAM', note:'Forte rede de saque em campo/OTC.' },
-          { name:'Le Levier', icon:'🤝', type:'Microfinanças', coverage:'IMF nacional', api:'Agência/Agente Le Levier', note:'Desembolso OTC e em agência.' },
-          { name:'Western Union', icon:'🌍', type:'Transferência Global', coverage:'Global', api:'API WU Payout', note:'Reserva para beneficiários remotos / sem telefone.' },
-          { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transferência', coverage:'Global', api:'Trilhos de Pagamento', note:'Reserva transfronteiriça e ligada à diáspora.' },
-          { name:'Dinheiro em Envelope', icon:'💵', type:'Dinheiro de Campo', coverage:'Operações de Campo', api:'Manual + Registro de Auditoria', note:'Para beneficiários sem documento / sem telefone.' }
-        ]
+  // ============================================================
+  // 1) ALL TRANSLATIONS (EN / FR / HT / ES / PT)
+  // ============================================================
+  const I18N = {
+    en: {
+      brand_title:'JARVIS CASH DISBURSEMENT SP',
+      brand_subtitle:'Mobile Payment Service Provider Platform · Built for IOM Haiti Cash Transfer Programs',
+      tender_pill:'🟢 Tender: IOM HT · Deadline 21 Jan 2027',
+      iom_link:'↗ IOM Procurement Page',
+      tab_dashboard:'📊 Dashboard', tab_beneficiaries:'👥 Beneficiary Registry', tab_disburse:'💸 Bulk Disbursement', tab_providers:'🏦 Haitian Providers', tab_reconcile:'🔄 Reconciliation', tab_compliance:'🛡️ Compliance',
+      kpi_ben:'Beneficiaries', kpi_ben_sub:'Registered households',
+      kpi_htg:'Disbursed (HTG)', kpi_htg_sub:'Total transferred value',
+      kpi_tx:'Transactions', kpi_tx_ok:'successful',
+      kpi_rate:'Success Rate', kpi_rate_sub:'Completed / total',
+      provider_bars_title:'Disbursement by Provider Channel', htg_value:'HTG VALUE',
+      alignment_title:'IOM Tender Alignment',
+      alignment_items:['✅ Multi-provider long-term agreement (LTA) ready','✅ Beneficiary data management & deduplication','✅ ID-free verification via token / coupon','✅ SMS notifications (FR / HT / EN)','✅ Real-time monitoring & daily reconciliation','✅ Cash-in-envelope & OTC agent fallback','✅ AML/CFT audit trail'],
+      open_iom:'↗ Open IOM Haiti Procurement',
+      recent_activity:'Recent Activity',
+      ben_title:'Beneficiary Registry', ben_subtitle:'Register households — supports ID-free entry via unique token/coupon.',
+      ph_name:'Full name', ph_phone:'Phone (e.g. 5093xxxxxxx)', ph_dept:'Department (e.g. Ouest)', ph_amount:'Default amount (HTG)',
+      no_id_label:'No ID (token/coupon)', btn_register:'➕ Register Beneficiary', btn_demo:'🌱 Load Demo (5)', btn_clear:'🗑 Clear',
+      th_name:'Name', th_phone:'Phone', th_dept:'Dept', th_provider:'Provider', th_token:'Token', th_amount:'Default (HTG)', th_status:'Status',
+      ben_empty:'No beneficiaries yet. Register one above or load the demo set.',
+      disburse_title:'Bulk Disbursement Engine', disburse_subtitle:'Select beneficiaries (or all), choose a cycle label, and run a simulated multi-provider disbursement.',
+      ph_cycle:'Cycle label', ph_cycle_amount:'Amount per household (HTG)', btn_disburse_all:'💸 Disburse to All Beneficiaries',
+      ledger_title:'Transaction Ledger', btn_export_csv:'⬇ Export CSV', th_ref:'Ref', th_beneficiary:'Beneficiary', th_amount_htg:'Amount (HTG)', th_time:'Time', tx_empty:'No transactions yet. Run a disbursement above.',
+      providers_title:'Integrated Haitian Mobile Payment Providers', providers_subtitle:'Multi-provider LTA model — IOM requires nationwide coverage, ID-free fallback, and reconciliation across channels.',
+      reconcile_title:'Daily Reconciliation', reconcile_subtitle:'Simulates provider confirmation callbacks and flags failed transactions for retry.',
+      btn_reconcile:'🔄 Run Reconciliation', btn_retry_failed:'↻ Retry Failed',
+      compliance_title:'IOM Proposal Compliance Checklist', compliance_subtitle:'What the applying entity must provide alongside this platform.',
+      comp_legal_title:'Legal & Financial',
+      comp_legal_items:['Haitian business registration (NIF, patente)','Audited financial statements (last 2–3 years)','Bank guarantee / proof of liquidity','Tax compliance certificate'],
+      comp_reg_title:'Regulatory & Technical',
+      comp_reg_items:['BRH payment service provider license (or partnership with a licensed PSP)','AML/CFT policy + KYC on agents','Data protection & beneficiary consent policy','API integration with MonCash / Natcash / KESPAM'],
+      comp_cov_title:'Coverage & Operations',
+      comp_cov_items:['Nationwide agent network (incl. rural departments)','Liquidity management for OTC / Cash-in-Envelope','SMS notification capability (FR / HT / EN)','Field training & beneficiary helpdesk'],
+      comp_sub_title:'Submission',
+      comp_sub_items:['Technical proposal (platform demo + architecture)','Financial proposal (fees per transaction)','Past performance references','Submit before 21 January 2027 via IOM Haiti procurement'],
+      footer_text:'Jarvis Cash Disbursement SP', footer_built:'Built by Gesner Deslandes — Software Developer, Jarvis Global Technology Company',
+      dev_card_title:'Developer & Owner', dev_card_role:'Software Developer — Jarvis Global Technology Company', dev_card_sub:'Founder & Engineer-in-Chief · GlobalInternet.py',
+      no_activity:'No activity yet.', no_disbursements:'No successful disbursements yet.',
+      status_pending:'PENDING', status_paid:'PAID', status_failed:'FAILED', status_success:'SUCCESS',
+      activity_register:'Registered beneficiary', activity_demo:'Loaded 5 demo beneficiaries', activity_disburse:'Disbursement run', activity_reconcile:'Reconciliation', activity_retry:'Retry failed',
+      confirm_clear:'Clear all beneficiaries and transactions?', alert_no_ben:'No beneficiaries registered. Add some first.',
+      providers:[
+        { name:'MonCash (Digicel)', icon:'📱', type:'Mobile Wallet', coverage:'Nationwide · 30.79% share', api:'MonCash Disbursement API', note:'Largest mobile wallet; full ID required for standard use.' },
+        { name:'Natcash (Natcom)', icon:'📲', type:'Mobile Wallet', coverage:'Nationwide', api:'Natcash Business API', note:'Growing rural wallet; alternative channel.' },
+        { name:'KESPAM', icon:'🏦', type:'Payment / MFI', coverage:'Nationwide · 32.00% share', api:'KESPAM Agent Network', note:'Strong field/OTC cash-out network.' },
+        { name:'Le Levier', icon:'🤝', type:'Microfinance', coverage:'National MFI', api:'Le Levier Branch/Agent', note:'OTC & branch disbursement.' },
+        { name:'Western Union', icon:'🌍', type:'Global Transfer', coverage:'Global', api:'WU Payout API', note:'Fallback for remote / no-phone beneficiaries.' },
+        { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transfer', coverage:'Global', api:'Payout Rails', note:'Cross-border & diaspora-linked fallback.' },
+        { name:'Cash-in-Envelope', icon:'💵', type:'Field Cash', coverage:'Field Ops', api:'Manual + Audit Log', note:'For zero-ID / zero-phone beneficiaries.' }
+      ]
+    },
+    fr: {
+      brand_title:'JARVIS CASH DISBURSEMENT SP',
+      brand_subtitle:'Plateforme de prestataire de services de paiement mobile · Conçue pour les programmes de transferts monétaires de l\'OIM en Haïti',
+      tender_pill:'🟢 Appel d\'offres : OIM HT · Date limite 21 janv. 2027',
+      iom_link:'↗ Page d\'approvisionnement OIM',
+      tab_dashboard:'📊 Tableau de bord', tab_beneficiaries:'👥 Registre des bénéficiaires', tab_disburse:'💸 Décaissement groupé', tab_providers:'🏦 Fournisseurs haïtiens', tab_reconcile:'🔄 Réconciliation', tab_compliance:'🛡️ Conformité',
+      kpi_ben:'Bénéficiaires', kpi_ben_sub:'Ménages enregistrés',
+      kpi_htg:'Décaissé (HTG)', kpi_htg_sub:'Valeur totale transférée',
+      kpi_tx:'Transactions', kpi_tx_ok:'réussies',
+      kpi_rate:'Taux de réussite', kpi_rate_sub:'Terminées / total',
+      provider_bars_title:'Décaissement par canal fournisseur', htg_value:'VALEUR HTG',
+      alignment_title:'Alignement avec l\'appel d\'offres OIM',
+      alignment_items:['✅ Accord à long terme multi-fournisseurs (LTA) prêt','✅ Gestion et déduplication des données bénéficiaires','✅ Vérification sans pièce d\'identité via jeton / coupon','✅ Notifications SMS (FR / HT / EN)','✅ Suivi en temps réel et réconciliation quotidienne','✅ Solution de repli espèces sous enveloppe et agents OTC','✅ Piste d\'audit AML/CFT'],
+      open_iom:'↗ Ouvrir la page OIM Haïti',
+      recent_activity:'Activité récente',
+      ben_title:'Registre des bénéficiaires', ben_subtitle:'Enregistrez les ménages — prise en charge sans pièce d\'identité via jeton/coupon unique.',
+      ph_name:'Nom complet', ph_phone:'Téléphone (ex. 5093xxxxxxx)', ph_dept:'Département (ex. Ouest)', ph_amount:'Montant par défaut (HTG)',
+      no_id_label:'Sans pièce d\'identité (jeton/coupon)', btn_register:'➕ Enregistrer le bénéficiaire', btn_demo:'🌱 Charger démo (5)', btn_clear:'🗑 Effacer',
+      th_name:'Nom', th_phone:'Téléphone', th_dept:'Département', th_provider:'Fournisseur', th_token:'Jeton', th_amount:'Défaut (HTG)', th_status:'Statut',
+      ben_empty:'Aucun bénéficiaire pour le moment. Enregistrez-en un ci-dessus ou chargez la démo.',
+      disburse_title:'Moteur de décaissement groupé', disburse_subtitle:'Sélectionnez les bénéficiaires (ou tous), choisissez un libellé de cycle et lancez un décaissement multi-fournisseurs simulé.',
+      ph_cycle:'Libellé du cycle', ph_cycle_amount:'Montant par ménage (HTG)', btn_disburse_all:'💸 Décaisser à tous les bénéficiaires',
+      ledger_title:'Registre des transactions', btn_export_csv:'⬇ Exporter CSV', th_ref:'Réf', th_beneficiary:'Bénéficiaire', th_amount_htg:'Montant (HTG)', th_time:'Heure', tx_empty:'Aucune transaction pour le moment. Lancez un décaissement ci-dessus.',
+      providers_title:'Fournisseurs haïtiens de paiement mobile intégrés', providers_subtitle:'Modèle LTA multi-fournisseurs — l\'OIM exige une couverture nationale, une solution sans pièce d\'identité et une réconciliation multi-canaux.',
+      reconcile_title:'Réconciliation quotidienne', reconcile_subtitle:'Simule les rappels de confirmation des fournisseurs et signale les transactions échouées pour nouvel essai.',
+      btn_reconcile:'🔄 Lancer la réconciliation', btn_retry_failed:'↻ Réessayer les échecs',
+      compliance_title:'Liste de conformité pour la proposition OIM', compliance_subtitle:'Ce que l\'entité soumissionnaire doit fournir en plus de cette plateforme.',
+      comp_legal_title:'Juridique & Financier',
+      comp_legal_items:['Enregistrement commercial haïtien (NIF, patente)','États financiers audités (2–3 dernières années)','Garantie bancaire / preuve de liquidité','Certificat de conformité fiscale'],
+      comp_reg_title:'Réglementaire & Technique',
+      comp_reg_items:['Licence BRH de prestataire de services de paiement (ou partenariat avec un PSP agréé)','Politique AML/CFT + KYC sur les agents','Politique de protection des données et consentement des bénéficiaires','Intégration API avec MonCash / Natcash / KESPAM'],
+      comp_cov_title:'Couverture & Opérations',
+      comp_cov_items:['Réseau d\'agents national (y compris départements ruraux)','Gestion de liquidité pour OTC / espèces sous enveloppe','Capacité de notification SMS (FR / HT / EN)','Formation terrain et centre d\'aide aux bénéficiaires'],
+      comp_sub_title:'Soumission',
+      comp_sub_items:['Proposition technique (démo plateforme + architecture)','Proposition financière (frais par transaction)','Références de performances passées','Soumettre avant le 21 janvier 2027 via l\'OIM Haïti'],
+      footer_text:'Jarvis Cash Disbursement SP', footer_built:'Développé par Gesner Deslandes — Développeur de logiciels, Jarvis Global Technology Company',
+      dev_card_title:'Développeur & Propriétaire', dev_card_role:'Développeur de logiciels — Jarvis Global Technology Company', dev_card_sub:'Fondateur & Ingénieur en chef · GlobalInternet.py',
+      no_activity:'Aucune activité pour le moment.', no_disbursements:'Aucun décaissement réussi pour le moment.',
+      status_pending:'EN ATTENTE', status_paid:'PAYÉ', status_failed:'ÉCHOUÉ', status_success:'SUCCÈS',
+      activity_register:'Bénéficiaire enregistré', activity_demo:'5 bénéficiaires de démo chargés', activity_disburse:'Exécution du décaissement', activity_reconcile:'Réconciliation', activity_retry:'Nouvel essai des échecs',
+      confirm_clear:'Effacer tous les bénéficiaires et transactions ?', alert_no_ben:'Aucun bénéficiaire enregistré. Ajoutez-en d\'abord.',
+      providers:[
+        { name:'MonCash (Digicel)', icon:'📱', type:'Portefeuille mobile', coverage:'National · 30,79 % de part', api:'API MonCash Disbursement', note:'Plus grand portefeuille mobile ; pièce d\'identité requise pour usage standard.' },
+        { name:'Natcash (Natcom)', icon:'📲', type:'Portefeuille mobile', coverage:'National', api:'API Natcash Business', note:'Portefeuille rural en croissance ; canal alternatif.' },
+        { name:'KESPAM', icon:'🏦', type:'Paiement / IMF', coverage:'National · 32,00 % de part', api:'Réseau d\'agents KESPAM', note:'Solide réseau de retrait terrain/OTC.' },
+        { name:'Le Levier', icon:'🤝', type:'Microfinance', coverage:'IMF nationale', api:'Agence/Agent Le Levier', note:'Décaissement OTC et en agence.' },
+        { name:'Western Union', icon:'🌍', type:'Transfert mondial', coverage:'Mondial', api:'API WU Payout', note:'Solution de repli pour bénéficiaires éloignés / sans téléphone.' },
+        { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transfert', coverage:'Mondial', api:'Rails de paiement', note:'Repli transfrontalier et lié à la diaspora.' },
+        { name:'Espèces sous enveloppe', icon:'💵', type:'Espèces terrain', coverage:'Opérations terrain', api:'Manuel + journal d\'audit', note:'Pour bénéficiaires sans pièce d\'identité / sans téléphone.' }
+      ]
+    },
+    ht: {
+      brand_title:'JARVIS CASH DISBURSEMENT SP',
+      brand_subtitle:'Platfòm Founisè Sèvis Peman Mobil · Konstwi pou pwogram transfè lajan OIM an Ayiti',
+      tender_pill:'🟢 Apèl OIM HT · Dat limit 21 janv. 2027',
+      iom_link:'↗ Paj Akizisyon OIM',
+      tab_dashboard:'📊 Tablo bò', tab_beneficiaries:'👥 Rejis Benefisyè', tab_disburse:'💸 Debousman an mas', tab_providers:'🏦 Founisè ayisyen', tab_reconcile:'🔄 Rekonsilyasyon', tab_compliance:'🛡️ Konfòmite',
+      kpi_ben:'Benefisyè', kpi_ben_sub:'Kay anrejistre',
+      kpi_htg:'Debouse (HTG)', kpi_htg_sub:'Valè total transfere',
+      kpi_tx:'Tranzaksyon', kpi_tx_ok:'reisi',
+      kpi_rate:'To siksè', kpi_rate_sub:'Konplete / total',
+      provider_bars_title:'Debousman pa kanal founisè', htg_value:'VALÈ HTG',
+      alignment_title:'Aliyman ak apèl OIM',
+      alignment_items:['✅ Akò alontèm milti-founisè (LTA) pare','✅ Jesyon ak dedoublonman done benefisyè','✅ Verifikasyon san pyès idantite via jeton / koupon','✅ Notifikasyon SMS (FR / HT / EN)','✅ Swivi an tan reyèl ak rekonsilyasyon chak jou','✅ Solisyon ranplasman lajan nan anvlòp ak ajan OTC','✅tras AML/CFT'],
+      open_iom:'↗ Louvri paj OIM Ayiti',
+      recent_activity:'Aktivite resan',
+      ben_title:'Rejis Benefisyè', ben_subtitle:'Anrejistre kay — sipòte antre san pyès idantite via jeton/koupon inik.',
+      ph_name:'Non konplè', ph_phone:'Telefòn (ex. 5093xxxxxxx)', ph_dept:'Depatman (ex. Ouest)', ph_amount:'Montan default (HTG)',
+      no_id_label:'San pyès idantite (jeton/koupon)', btn_register:'➕ Anrejistre Benefisyè', btn_demo:'🌱 Chaje Demo (5)', btn_clear:'🗑 Efase',
+      th_name:'Non', th_phone:'Telefòn', th_dept:'Depatman', th_provider:'Founisè', th_token:'Jeton', th_amount:'Default (HTG)', th_status:'Estati',
+      ben_empty:'Pa gen benefisyè pou kounye a. Anrejistre youn anwo oswa chaje demo a.',
+      disburse_title:'Motè Debousman an Mas', disburse_subtitle:'Chwazi benefisyè (oswa tout), chwazi yon etikèt sik ak lanse yon debousman milti-founisè simulation.',
+      ph_cycle:'Etikèt sik', ph_cycle_amount:'Montan pou chak kay (HTG)', btn_disburse_all:'💸 Debouse pou tout benefisyè',
+      ledger_title:'Rejis Tranzaksyon', btn_export_csv:'⬇ Ekspòte CSV', th_ref:'Ref', th_beneficiary:'Benefisyè', th_amount_htg:'Montan (HTG)', th_time:'Lè', tx_empty:'Pa gen tranzaksyon pou kounye a. Lanse yon debousman anwo.',
+      providers_title:'Founisè ayisyen peman mobil entegre', providers_subtitle:'Modèl LTA milti-founisè — OIM mande kouvèti nasyonal, solisyon san pyès idantite, ak rekonsilyasyon sou plizyè kanal.',
+      reconcile_title:'Rekonsilyasyon chak jou', reconcile_subtitle:'Simile rapèl konfimasyon founisè yo epi make tranzaksyon ki echwe pou re-eseye.',
+      btn_reconcile:'🔄 Lanse Rekonsilyasyon', btn_retry_failed:'↻ Re-eseye Echèk yo',
+      compliance_title:'Lis Konfòmite pou Pwopozisyon OIM', compliance_subtitle:'Sa antite ki soumèt la dwe bay ansanm ak platfòm sa a.',
+      comp_legal_title:'Legal & Finansye',
+      comp_legal_items:['Anrejistreman biznis ayisyen (NIF, patant)','Etaz finansye odite (2–3 dènye ane)','Garanti labank / prèv likidite','Sètifika konfòmite taks'],
+      comp_reg_title:'Regilasyon & Teknik',
+      comp_reg_items:['Lisans BRH pou founisè sèvis peman (oswa patenarya ak yon PSP ki gen lisans)','Politik AML/CFT + KYC sou ajan yo','Politik pwoteksyon done ak konsantman benefisyè','Entegrasyon API ak MonCash / Natcash / KESPAM'],
+      comp_cov_title:'Kouvèti & Operasyon',
+      comp_cov_items:['Rezo ajan nasyonal (ansanm ak depatman riral yo)','Jesyon likidite pou OTC / lajan nan anvlòp','Kapasite notifikasyon SMS (FR / HT / EN)','Fòmasyon teren ak sèvis èd pou benefisyè'],
+      comp_sub_title:'Soumisyon',
+      comp_sub_items:['Pwopozisyon teknik (demo platfòm + achitèk)','Pwopozisyon finansye (frè pa tranzaksyon)','Referans pèfòmans ki pase','Soumèt anvan 21 janvye 2027 via OIM Ayiti'],
+      footer_text:'Jarvis Cash Disbursement SP', footer_built:'Konstwi pa Gesner Deslandes — Devlopè lojisyèl, Jarvis Global Technology Company',
+      dev_card_title:'Devlopè & Pwopriyetè', dev_card_role:'Devlopè lojisyèl — Jarvis Global Technology Company', dev_card_sub:'Fondatè & Enjenyè an Chèf · GlobalInternet.py',
+      no_activity:'Pa gen aktivite pou kounye a.', no_disbursements:'Pa gen debousman ki reisi pou kounye a.',
+      status_pending:'AN TANT', status_paid:'PEYE', status_failed:'ECHWE', status_success:'SIKSÈ',
+      activity_register:'Benefisyè anrejistre', activity_demo:'5 benefisyè demo chaje', activity_disburse:'Ekzekisyon debousman', activity_reconcile:'Rekonsilyasyon', activity_retry:'Re-eseye echèk yo',
+      confirm_clear:'Efase tout benefisyè ak tranzaksyon yo?', alert_no_ben:'Pa gen benefisyè ki anrejistre. Ajoute kèk anvan.',
+      providers:[
+        { name:'MonCash (Digicel)', icon:'📱', type:'Bous mobil', coverage:'Nasyonal · 30.79% pati', api:'API MonCash Disbursement', note:'Pi gwo bous mobil; pyès idantite obligatwa pou itilizasyon estanda.' },
+        { name:'Natcash (Natcom)', icon:'📲', type:'Bous mobil', coverage:'Nasyonal', api:'API Natcash Business', note:'Bous riral ki ap grandi; kanal altènatif.' },
+        { name:'KESPAM', icon:'🏦', type:'Peman / IMF', coverage:'Nasyonal · 32.00% pati', api:'Rezo Ajan KESPAM', note:'Rezo solid pou retire lajan sou teren/OTC.' },
+        { name:'Le Levier', icon:'🤝', type:'Mikwofinans', coverage:'IMF nasyonal', api:'Branch/Ajan Le Levier', note:'Debousman OTC ak nan branch.' },
+        { name:'Western Union', icon:'🌍', type:'Transfè mondyal', coverage:'Mondyal', api:'API WU Payout', note:'Solisyon ranplasman pou benefisyè aleka / san telefòn.' },
+        { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transfè', coverage:'Mondyal', api:'Rails peman', note:'Ranplasman transfontyè ak dyaspora.' },
+        { name:'Lajan nan Anvlòp', icon:'💵', type:'Lajan teren', coverage:'Operasyon teren', api:'Manyèl + jounal odit', note:'Pou benefisyè san pyès idantite / san telefòn.' }
+      ]
+    },
+    es: {
+      brand_title:'JARVIS CASH DISBURSEMENT SP',
+      brand_subtitle:'Plataforma de Proveedor de Servicios de Pago Móvil · Creada para los Programas de Transferencias Monetarias de OIM Haití',
+      tender_pill:'🟢 Licitación: OIM HT · Fecha límite 21 ene 2027',
+      iom_link:'↗ Página de Adquisiciones OIM',
+      tab_dashboard:'📊 Panel', tab_beneficiaries:'👥 Registro de Beneficiarios', tab_disburse:'💸 Desembolso Masivo', tab_providers:'🏦 Proveedores Haitianos', tab_reconcile:'🔄 Conciliación', tab_compliance:'🛡️ Cumplimiento',
+      kpi_ben:'Beneficiarios', kpi_ben_sub:'Hogares registrados',
+      kpi_htg:'Desembolsado (HTG)', kpi_htg_sub:'Valor total transferido',
+      kpi_tx:'Transacciones', kpi_tx_ok:'exitosas',
+      kpi_rate:'Tasa de Éxito', kpi_rate_sub:'Completadas / total',
+      provider_bars_title:'Desembolso por Canal de Proveedor', htg_value:'VALOR HTG',
+      alignment_title:'Alineación con la Licitación OIM',
+      alignment_items:['✅ Acuerdo a largo plazo multi-proveedor (LTA) listo','✅ Gestión y deduplicación de datos de beneficiarios','✅ Verificación sin identificación vía token / cupón','✅ Notificaciones SMS (FR / HT / EN)','✅ Monitoreo en tiempo real y conciliación diaria','✅ Respaldo de efectivo en sobre y agentes OTC','✅ Rastro de auditoría AML/CFT'],
+      open_iom:'↗ Abrir Página OIM Haití',
+      recent_activity:'Actividad Reciente',
+      ben_title:'Registro de Beneficiarios', ben_subtitle:'Registre hogares — admite entrada sin identificación vía token/cupón único.',
+      ph_name:'Nombre completo', ph_phone:'Teléfono (ej. 5093xxxxxxx)', ph_dept:'Departamento (ej. Ouest)', ph_amount:'Monto predeterminado (HTG)',
+      no_id_label:'Sin identificación (token/cupón)', btn_register:'➕ Registrar Beneficiario', btn_demo:'🌱 Cargar Demo (5)', btn_clear:'🗑 Limpiar',
+      th_name:'Nombre', th_phone:'Teléfono', th_dept:'Departamento', th_provider:'Proveedor', th_token:'Token', th_amount:'Predeterminado (HTG)', th_status:'Estado',
+      ben_empty:'Aún no hay beneficiarios. Registre uno arriba o cargue la demo.',
+      disburse_title:'Motor de Desembolso Masivo', disburse_subtitle:'Seleccione beneficiarios (o todos), elija una etiqueta de ciclo y ejecute un desembolso multi-proveedor simulado.',
+      ph_cycle:'Etiqueta de ciclo', ph_cycle_amount:'Monto por hogar (HTG)', btn_disburse_all:'💸 Desembolsar a Todos los Beneficiarios',
+      ledger_title:'Libro de Transacciones', btn_export_csv:'⬇ Exportar CSV', th_ref:'Ref', th_beneficiary:'Beneficiario', th_amount_htg:'Monto (HTG)', th_time:'Hora', tx_empty:'Aún no hay transacciones. Ejecute un desembolso arriba.',
+      providers_title:'Proveedores Haitianos de Pago Móvil Integrados', providers_subtitle:'Modelo LTA multi-proveedor — OIM exige cobertura nacional, respaldo sin identificación y conciliación multicanal.',
+      reconcile_title:'Conciliación Diaria', reconcile_subtitle:'Simula callbacks de confirmación del proveedor y marca transacciones fallidas para reintento.',
+      btn_reconcile:'🔄 Ejecutar Conciliación', btn_retry_failed:'↻ Reintentar Fallidas',
+      compliance_title:'Lista de Cumplimiento para la Propuesta OIM', compliance_subtitle:'Lo que la entidad solicitante debe proporcionar junto con esta plataforma.',
+      comp_legal_title:'Legal y Financiero',
+      comp_legal_items:['Registro comercial haitiano (NIF, patente)','Estados financieros auditados (últimos 2–3 años)','Garantía bancaria / prueba de liquidez','Certificado de cumplimiento fiscal'],
+      comp_reg_title:'Regulatorio y Técnico',
+      comp_reg_items:['Licencia BRH de proveedor de servicios de pago (o alianza con un PSP con licencia)','Política AML/CFT + KYC sobre agentes','Política de protección de datos y consentimiento de beneficiarios','Integración API con MonCash / Natcash / KESPAM'],
+      comp_cov_title:'Cobertura y Operaciones',
+      comp_cov_items:['Red de agentes nacional (incluidos departamentos rurales)','Gestión de liquidez para OTC / efectivo en sobre','Capacidad de notificación SMS (FR / HT / EN)','Capacitación de campo y mesa de ayuda al beneficiario'],
+      comp_sub_title:'Presentación',
+      comp_sub_items:['Propuesta técnica (demo de plataforma + arquitectura)','Propuesta financiera (tarifas por transacción)','Referencias de desempeño pasado','Enviar antes del 21 de enero de 2027 vía OIM Haití'],
+      footer_text:'Jarvis Cash Disbursement SP', footer_built:'Creado por Gesner Deslandes — Desarrollador de Software, Jarvis Global Technology Company',
+      dev_card_title:'Desarrollador y Propietario', dev_card_role:'Desarrollador de Software — Jarvis Global Technology Company', dev_card_sub:'Fundador e Ingeniero Jefe · GlobalInternet.py',
+      no_activity:'Aún no hay actividad.', no_disbursements:'Aún no hay desembolsos exitosos.',
+      status_pending:'PENDIENTE', status_paid:'PAGADO', status_failed:'FALLIDO', status_success:'ÉXITO',
+      activity_register:'Beneficiario registrado', activity_demo:'5 beneficiarios demo cargados', activity_disburse:'Ejecución de desembolso', activity_reconcile:'Conciliación', activity_retry:'Reintento de fallidas',
+      confirm_clear:'¿Borrar todos los beneficiarios y transacciones?', alert_no_ben:'No hay beneficiarios registrados. Agregue algunos primero.',
+      providers:[
+        { name:'MonCash (Digicel)', icon:'📱', type:'Billetera Móvil', coverage:'Nacional · 30.79% cuota', api:'API MonCash Disbursement', note:'Mayor billetera móvil; se requiere identificación para uso estándar.' },
+        { name:'Natcash (Natcom)', icon:'📲', type:'Billetera Móvil', coverage:'Nacional', api:'API Natcash Business', note:'Billetera rural en crecimiento; canal alternativo.' },
+        { name:'KESPAM', icon:'🏦', type:'Pago / IMF', coverage:'Nacional · 32.00% cuota', api:'Red de Agentes KESPAM', note:'Fuerte red de retiro en campo/OTC.' },
+        { name:'Le Levier', icon:'🤝', type:'Microfinanzas', coverage:'IMF nacional', api:'Sucursal/Agente Le Levier', note:'Desembolso OTC y en sucursal.' },
+        { name:'Western Union', icon:'🌍', type:'Transferencia Global', coverage:'Global', api:'API WU Payout', note:'Respaldo para beneficiarios remotos / sin teléfono.' },
+        { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transferencia', coverage:'Global', api:'Rieles de Pago', note:'Respaldo transfronterizo y vinculado a la diáspora.' },
+        { name:'Efectivo en Sobre', icon:'💵', type:'Efectivo de Campo', coverage:'Operaciones de Campo', api:'Manual + Registro de Auditoría', note:'Para beneficiarios sin identificación / sin teléfono.' }
+      ]
+    },
+    pt: {
+      brand_title:'JARVIS CASH DISBURSEMENT SP',
+      brand_subtitle:'Plataforma de Provedor de Serviços de Pagamento Móvel · Criada para os Programas de Transferência Monetária da OIM Haiti',
+      tender_pill:'🟢 Licitação: OIM HT · Prazo 21 jan 2027',
+      iom_link:'↗ Página de Aquisições da OIM',
+      tab_dashboard:'📊 Painel', tab_beneficiaries:'👥 Registro de Beneficiários', tab_disburse:'💸 Desembolso em Massa', tab_providers:'🏦 Provedores Haitianos', tab_reconcile:'🔄 Reconciliação', tab_compliance:'🛡️ Conformidade',
+      kpi_ben:'Beneficiários', kpi_ben_sub:'Famílias registradas',
+      kpi_htg:'Desembolsado (HTG)', kpi_htg_sub:'Valor total transferido',
+      kpi_tx:'Transações', kpi_tx_ok:'bem-sucedidas',
+      kpi_rate:'Taxa de Sucesso', kpi_rate_sub:'Concluídas / total',
+      provider_bars_title:'Desembolso por Canal de Provedor', htg_value:'VALOR HTG',
+      alignment_title:'Alinhamento com a Licitação da OIM',
+      alignment_items:['✅ Acordo de longo prazo multi-provedor (LTA) pronto','✅ Gestão e deduplicação de dados de beneficiários','✅ Verificação sem documento via token / cupom','✅ Notificações SMS (FR / HT / EN)','✅ Monitoramento em tempo real e reconciliação diária','✅ Reserva de dinheiro em envelope e agentes OTC','✅ Trilha de auditoria AML/CFT'],
+      open_iom:'↗ Abrir Página da OIM Haiti',
+      recent_activity:'Atividade Recente',
+      ben_title:'Registro de Beneficiários', ben_subtitle:'Registre famílias — suporta entrada sem documento via token/cupom único.',
+      ph_name:'Nome completo', ph_phone:'Telefone (ex. 5093xxxxxxx)', ph_dept:'Departamento (ex. Ouest)', ph_amount:'Valor padrão (HTG)',
+      no_id_label:'Sem documento (token/cupom)', btn_register:'➕ Registrar Beneficiário', btn_demo:'🌱 Carregar Demo (5)', btn_clear:'🗑 Limpar',
+      th_name:'Nome', th_phone:'Telefone', th_dept:'Departamento', th_provider:'Provedor', th_token:'Token', th_amount:'Padrão (HTG)', th_status:'Status',
+      ben_empty:'Nenhum beneficiário ainda. Registre um acima ou carregue a demo.',
+      disburse_title:'Motor de Desembolso em Massa', disburse_subtitle:'Selecione beneficiários (ou todos), escolha um rótulo de ciclo e execute um desembolso multi-provedor simulado.',
+      ph_cycle:'Rótulo do ciclo', ph_cycle_amount:'Valor por família (HTG)', btn_disburse_all:'💸 Desembolsar para Todos os Beneficiários',
+      ledger_title:'Livro de Transações', btn_export_csv:'⬇ Exportar CSV', th_ref:'Ref', th_beneficiary:'Beneficiário', th_amount_htg:'Valor (HTG)', th_time:'Hora', tx_empty:'Nenhuma transação ainda. Execute um desembolso acima.',
+      providers_title:'Provedores Haitianos de Pagamento Móvel Integrados', providers_subtitle:'Modelo LTA multi-provedor — a OIM exige cobertura nacional, reserva sem documento e reconciliação multicanal.',
+      reconcile_title:'Reconciliação Diária', reconcile_subtitle:'Simula callbacks de confirmação do provedor e sinaliza transações falhas para nova tentativa.',
+      btn_reconcile:'🔄 Executar Reconciliação', btn_retry_failed:'↻ Repetir Falhas',
+      compliance_title:'Lista de Conformidade para a Proposta da OIM', compliance_subtitle:'O que a entidade solicitante deve fornecer junto com esta plataforma.',
+      comp_legal_title:'Legal e Financeiro',
+      comp_legal_items:['Registro comercial haitiano (NIF, patente)','Demonstrações financeiras auditadas (últimos 2–3 anos)','Garantia bancária / prova de liquidez','Certificado de conformidade fiscal'],
+      comp_reg_title:'Regulatório e Técnico',
+      comp_reg_items:['Licença BRH de provedor de serviços de pagamento (ou parceria com um PSP licenciado)','Política AML/CFT + KYC sobre agentes','Política de proteção de dados e consentimento do beneficiário','Integração API com MonCash / Natcash / KESPAM'],
+      comp_cov_title:'Cobertura e Operações',
+      comp_cov_items:['Rede de agentes nacional (incluindo departamentos rurais)','Gestão de liquidez para OTC / dinheiro em envelope','Capacidade de notificação SMS (FR / HT / EN)','Treinamento de campo e central de ajuda ao beneficiário'],
+      comp_sub_title:'Submissão',
+      comp_sub_items:['Proposta técnica (demo da plataforma + arquitetura)','Proposta financeira (taxas por transação)','Referências de desempenho passado','Enviar antes de 21 de janeiro de 2027 via OIM Haiti'],
+      footer_text:'Jarvis Cash Disbursement SP', footer_built:'Criado por Gesner Deslandes — Desenvolvedor de Software, Jarvis Global Technology Company',
+      dev_card_title:'Desenvolvedor e Proprietário', dev_card_role:'Desenvolvedor de Software — Jarvis Global Technology Company', dev_card_sub:'Fundador e Engenheiro-Chefe · GlobalInternet.py',
+      no_activity:'Nenhuma atividade ainda.', no_disbursements:'Nenhum desembolso bem-sucedido ainda.',
+      status_pending:'PENDENTE', status_paid:'PAGO', status_failed:'FALHOU', status_success:'SUCESSO',
+      activity_register:'Beneficiário registrado', activity_demo:'5 beneficiários demo carregados', activity_disburse:'Execução de desembolso', activity_reconcile:'Reconciliação', activity_retry:'Repetição de falhas',
+      confirm_clear:'Limpar todos os beneficiários e transações?', alert_no_ben:'Nenhum beneficiário registrado. Adicione alguns primeiro.',
+      providers:[
+        { name:'MonCash (Digicel)', icon:'📱', type:'Carteira Móvel', coverage:'Nacional · 30,79% participação', api:'API MonCash Disbursement', note:'Maior carteira móvel; documento obrigatório para uso padrão.' },
+        { name:'Natcash (Natcom)', icon:'📲', type:'Carteira Móvel', coverage:'Nacional', api:'API Natcash Business', note:'Carteira rural em crescimento; canal alternativo.' },
+        { name:'KESPAM', icon:'🏦', type:'Pagamento / IMF', coverage:'Nacional · 32,00% participação', api:'Rede de Agentes KESPAM', note:'Forte rede de saque em campo/OTC.' },
+        { name:'Le Levier', icon:'🤝', type:'Microfinanças', coverage:'IMF nacional', api:'Agência/Agente Le Levier', note:'Desembolso OTC e em agência.' },
+        { name:'Western Union', icon:'🌍', type:'Transferência Global', coverage:'Global', api:'API WU Payout', note:'Reserva para beneficiários remotos / sem telefone.' },
+        { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transferência', coverage:'Global', api:'Trilhos de Pagamento', note:'Reserva transfronteiriça e ligada à diáspora.' },
+        { name:'Dinheiro em Envelope', icon:'💵', type:'Dinheiro de Campo', coverage:'Operações de Campo', api:'Manual + Registro de Auditoria', note:'Para beneficiários sem documento / sem telefone.' }
+      ]
+    }
+  };
+
+  // ============================================================
+  // 2) STATE
+  // ============================================================
+  const $ = (id) => document.getElementById(id);
+  const LS = {
+    get: (k) => { try { return JSON.parse(localStorage.getItem('jcsp_' + k)) || []; } catch(e){ return []; } },
+    set: (k, v) => localStorage.setItem('jcsp_' + k, JSON.stringify(v))
+  };
+
+  let lang = localStorage.getItem('jcsp_lang_v2') || 'en';
+  if (!I18N[lang]) lang = 'en';
+  let beneficiaries = LS.get('ben');
+  let transactions = LS.get('tx');
+  let activity = LS.get('act');
+
+  function t(key) {
+    const pack = I18N[lang] || I18N.en;
+    return (pack[key] !== undefined) ? pack[key] : I18N.en[key];
+  }
+
+  // ============================================================
+  // 3) RENDER FUNCTIONS (all read t() at call time)
+  // ============================================================
+  function renderActivity() {
+    const box = $('activity-log');
+    if (!activity.length) { box.innerHTML = '<div class="text-slate-400">' + t('no_activity') + '</div>'; return; }
+    box.innerHTML = activity.map(a => {
+      const tm = new Date(a.ts).toLocaleTimeString();
+      return '<div class="flex gap-2"><span class="text-slate-500">[' + tm + ']</span><span class="text-slate-300">' + a.msg + '</span></div>';
+    }).join('');
+  }
+
+  function renderKPIs() {
+    $('kpi-ben').textContent = beneficiaries.length;
+    const total = transactions.reduce((s, tx) => s + (tx.status === 'SUCCESS' ? tx.amount : 0), 0);
+    $('kpi-htg').textContent = total.toLocaleString();
+    $('kpi-tx').textContent = transactions.length;
+    const ok = transactions.filter(tx => tx.status === 'SUCCESS').length;
+    $('kpi-tx-ok').textContent = ok + ' ' + t('kpi_tx_ok');
+    $('kpi-rate').textContent = transactions.length ? Math.round((ok / transactions.length) * 100) + '%' : '—';
+
+    const byProvider = {};
+    transactions.forEach(tx => { if (tx.status === 'SUCCESS') byProvider[tx.provider] = (byProvider[tx.provider] || 0) + tx.amount; });
+    const entries = Object.entries(byProvider).sort((a,b) => b[1] - a[1]);
+    const max = entries.length ? entries[0][1] : 1;
+    const bars = $('provider-bars');
+    if (!entries.length) { bars.innerHTML = '<div class="text-xs text-slate-400">' + t('no_disbursements') + '</div>'; }
+    else {
+      bars.innerHTML = entries.map(([name, val]) => {
+        const pct = Math.round((val / max) * 100);
+        return '<div><div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300 font-semibold">' + name + '</span><span class="mono text-cyan-300 font-bold">' + val.toLocaleString() + ' HTG</span></div><div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width:' + pct + '%"></div></div></div>';
+      }).join('');
+    }
+  }
+
+  function statusLabel(s) {
+    if (s === 'PAID') return t('status_paid');
+    if (s === 'SUCCESS') return t('status_success');
+    if (s === 'FAILED') return t('status_failed');
+    return t('status_pending');
+  }
+
+  function renderBenTable() {
+    const tb = $('ben-table');
+    $('ben-count-pill').textContent = beneficiaries.length + ' ' + (lang === 'fr' ? 'bénéficiaires' : lang === 'es' ? 'beneficiarios' : lang === 'pt' ? 'beneficiários' : lang === 'ht' ? 'benefisyè' : 'beneficiaries');
+    if (!beneficiaries.length) { tb.innerHTML = ''; $('ben-empty').classList.remove('hidden'); return; }
+    $('ben-empty').classList.add('hidden');
+    tb.innerHTML = beneficiaries.map(b => {
+      const status = b.status || 'PENDING';
+      const color = status === 'PAID' ? 'text-emerald-300' : status === 'FAILED' ? 'text-rose-300' : 'text-amber-300';
+      return '<tr>' +
+        '<td class="px-3 py-2 text-white font-semibold">' + b.name + '</td>' +
+        '<td class="px-3 py-2 mono text-slate-300">' + b.phone + '</td>' +
+        '<td class="px-3 py-2 text-slate-300">' + b.dept + '</td>' +
+        '<td class="px-3 py-2 text-cyan-300">' + b.provider + '</td>' +
+        '<td class="px-3 py-2 mono text-amber-300">' + (b.token || '—') + '</td>' +
+        '<td class="px-3 py-2 mono text-right text-white">' + (b.amount || 0).toLocaleString() + '</td>' +
+        '<td class="px-3 py-2 ' + color + ' font-bold">' + statusLabel(status) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderTxTable() {
+    const tb = $('tx-table');
+    if (!transactions.length) { tb.innerHTML = ''; $('tx-empty').classList.remove('hidden'); return; }
+    $('tx-empty').classList.add('hidden');
+    tb.innerHTML = transactions.slice().reverse().map(tx => {
+      const color = tx.status === 'SUCCESS' ? 'text-emerald-300' : tx.status === 'FAILED' ? 'text-rose-300' : 'text-amber-300';
+      return '<tr>' +
+        '<td class="px-3 py-2 mono text-slate-400">' + tx.ref + '</td>' +
+        '<td class="px-3 py-2 text-white">' + tx.beneficiary + '</td>' +
+        '<td class="px-3 py-2 text-cyan-300">' + tx.provider + '</td>' +
+        '<td class="px-3 py-2 mono text-right text-white">' + tx.amount.toLocaleString() + '</td>' +
+        '<td class="px-3 py-2 ' + color + ' font-bold">' + statusLabel(tx.status) + '</td>' +
+        '<td class="px-3 py-2 mono text-slate-400">' + new Date(tx.ts).toLocaleString() + '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderProviders() {
+    const grid = $('providers-grid');
+    const providers = t('providers');
+    grid.innerHTML = providers.map(p =>
+      '<div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">' +
+        '<div class="flex items-center justify-between"><span class="text-2xl">' + p.icon + '</span><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">' + p.type + '</span></div>' +
+        '<h3 class="text-sm font-extrabold text-white">' + p.name + '</h3>' +
+        '<p class="text-[11px] text-slate-400">' + p.note + '</p>' +
+        '<div class="text-[10px] mono text-slate-500">API: ' + p.api + '</div>' +
+        '<div class="text-[10px] text-emerald-300 font-semibold">' + p.coverage + '</div>' +
+      '</div>'
+    ).join('');
+  }
+
+  function renderAlignment() {
+    const ul = $('alignment-list');
+    ul.innerHTML = t('alignment_items').map(item => '<li>' + item + '</li>').join('');
+  }
+
+  function renderCompliance() {
+    const grid = $('compliance-grid');
+    const boxes = [
+      { title: t('comp_legal_title'), items: t('comp_legal_items'), color: 'text-cyan-300' },
+      { title: t('comp_reg_title'), items: t('comp_reg_items'), color: 'text-emerald-300' },
+      { title: t('comp_cov_title'), items: t('comp_cov_items'), color: 'text-amber-300' },
+      { title: t('comp_sub_title'), items: t('comp_sub_items'), color: 'text-sky-300' }
+    ];
+    grid.innerHTML = boxes.map(b =>
+      '<div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">' +
+        '<div class="font-extrabold ' + b.color + '">' + b.title + '</div>' +
+        '<ul class="text-slate-300 space-y-1 list-disc list-inside">' + b.items.map(i => '<li>' + i + '</li>').join('') + '</ul>' +
+      '</div>'
+    ).join('');
+  }
+
+  // ============================================================
+  // 4) LANGUAGE ENGINE — single source of truth
+  // ============================================================
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+    // update indicator
+    const ind = $('lang-indicator');
+    if (ind) ind.textContent = lang.toUpperCase();
+
+    // static elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = t(key);
+      if (typeof val === 'string') el.textContent = val;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      el.placeholder = t(key);
+    });
+
+    // dynamic sections — MUST re-render AFTER static text
+    renderAlignment();
+    renderCompliance();
+    renderProviders();
+    renderKPIs();
+    renderBenTable();
+    renderTxTable();
+    renderActivity();
+  }
+
+  // ============================================================
+  // 5) EVENT HANDLERS
+  // ============================================================
+  function logActivity(msg) {
+    activity.unshift({ msg, ts: new Date().toISOString() });
+    activity = activity.slice(0, 100);
+    LS.set('act', activity);
+    renderActivity();
+  }
+
+  $('ben-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const noid = $('ben-noid').checked;
+    const token = noid ? 'TKN-' + Math.random().toString(36).slice(2, 8).toUpperCase() : null;
+    beneficiaries.push({
+      name: $('ben-name').value.trim(),
+      phone: $('ben-phone').value.trim(),
+      dept: $('ben-dept').value.trim(),
+      provider: $('ben-provider').value,
+      amount: Number($('ben-amount').value) || 10000,
+      noid, token, status: 'PENDING'
+    });
+    LS.set('ben', beneficiaries);
+    logActivity(t('activity_register') + ': ' + $('ben-name').value.trim() + (token ? ' (' + token + ')' : ''));
+    $('ben-form').reset();
+    applyLanguage();
+  });
+
+  $('ben-seed').addEventListener('click', () => {
+    const demo = [
+      { name:'Marie Jean-Baptiste', phone:'50937001122', dept:'Ouest', provider:'MonCash', amount:10000, noid:false, token:null, status:'PENDING' },
+      { name:'Jean-Claude Pierre', phone:'50944003344', dept:'Artibonite', provider:'Natcash', amount:10000, noid:false, token:null, status:'PENDING' },
+      { name:'Roseline Charles', phone:'50955005566', dept:'Sud', provider:'KESPAM', amount:10000, noid:false, token:null, status:'PENDING' },
+      { name:'Frantz Louis', phone:'50966007788', dept:'Nord', provider:'LeLevier', amount:10000, noid:true, token:'TKN-' + Math.random().toString(36).slice(2,8).toUpperCase(), status:'PENDING' },
+      { name:'Annette Dorsainvil', phone:'50977009900', dept:'Grand\u2019Anse', provider:'CashInEnvelope', amount:10000, noid:true, token:'TKN-' + Math.random().toString(36).slice(2,8).toUpperCase(), status:'PENDING' }
+    ];
+    beneficiaries = beneficiaries.concat(demo);
+    LS.set('ben', beneficiaries);
+    logActivity(t('activity_demo'));
+    applyLanguage();
+  });
+
+  $('ben-clear').addEventListener('click', () => {
+    if (!confirm(t('confirm_clear'))) return;
+    beneficiaries = []; transactions = []; activity = [];
+    LS.set('ben', beneficiaries); LS.set('tx', transactions); LS.set('act', activity);
+    applyLanguage();
+  });
+
+  function simulateStatus(provider) {
+    const p = provider === 'CashInEnvelope' ? 0.8 : 0.92;
+    return Math.random() < p ? 'SUCCESS' : 'FAILED';
+  }
+
+  $('btn-disburse-all').addEventListener('click', () => {
+    if (!beneficiaries.length) { alert(t('alert_no_ben')); return; }
+    const cycle = $('cycle-label').value.trim() || 'CYCLE';
+    const amt = Number($('cycle-amount').value) || 10000;
+    let newTx = [];
+    beneficiaries.forEach(b => {
+      if (b.status === 'PAID') return;
+      const status = simulateStatus(b.provider);
+      const ref = 'TX-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+      const tx = { ref, beneficiary: b.name, phone: b.phone, provider: b.provider, amount: amt, status, cycle, ts: new Date().toISOString() };
+      newTx.push(tx);
+      transactions.push(tx);
+      b.status = status === 'SUCCESS' ? 'PAID' : 'FAILED';
+    });
+    LS.set('tx', transactions); LS.set('ben', beneficiaries);
+    const ok = newTx.filter(tx => tx.status === 'SUCCESS').length;
+    const total = newTx.reduce((s,tx) => s + tx.amount, 0);
+    $('disburse-summary').classList.remove('hidden');
+    $('disburse-summary').innerHTML = '<strong class="text-cyan-300">' + cycle + ':</strong> ' + newTx.length + ' transactions · ' + ok + ' OK · ' + (newTx.length - ok) + ' FAILED · <strong class="text-emerald-300">' + total.toLocaleString() + ' HTG</strong>';
+    logActivity(t('activity_disburse') + ' ' + cycle + ': ' + ok + '/' + newTx.length);
+    applyLanguage();
+  });
+
+  $('btn-export-tx').addEventListener('click', () => {
+    const rows = [['Ref','Beneficiary','Phone','Provider','Amount(HTG)','Status','Cycle','Timestamp']];
+    transactions.forEach(tx => rows.push([tx.ref, tx.beneficiary, tx.phone, tx.provider, tx.amount, tx.status, tx.cycle, tx.ts]));
+    const csv = rows.map(r => r.map(x => '"' + String(x).replace(/"/g,'""') + '"').join(',')).join('\n');
+    const blob = new Blob([csv], { type:'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'jarvis-cash-disbursement-ledger.csv';
+    a.click();
+  });
+
+  $('btn-reconcile').addEventListener('click', () => {
+    let flipped = 0;
+    transactions.forEach(tx => {
+      if (tx.status === 'FAILED' && Math.random() < 0.5) { tx.status = 'SUCCESS'; flipped++; }
+    });
+    LS.set('tx', transactions);
+    $('reconcile-summary').classList.remove('hidden');
+    $('reconcile-summary').innerHTML = '<strong class="text-cyan-300">' + t('activity_reconcile') + ':</strong> ' + transactions.length + ' checked · ' + flipped + ' confirmed';
+    logActivity(t('activity_reconcile') + ': ' + flipped + ' confirmed');
+    applyLanguage();
+  });
+
+  $('btn-retry-failed').addEventListener('click', () => {
+    let retried = 0;
+    transactions.forEach(tx => {
+      if (tx.status === 'FAILED') {
+        tx.status = Math.random() < 0.85 ? 'SUCCESS' : 'FAILED';
+        tx.retried = (tx.retried || 0) + 1;
+        retried++;
       }
-    };
-
-    const $ = (id) => document.getElementById(id);
-    const LS = {
-      get: (k) => { try { return JSON.parse(localStorage.getItem('jcsp_' + k)) || []; } catch(e){ return []; } },
-      set: (k, v) => localStorage.setItem('jcsp_' + k, JSON.stringify(v))
-    };
-
-    let lang = localStorage.getItem('jcsp_lang') || 'en';
-    let beneficiaries = LS.get('ben');
-    let transactions = LS.get('tx');
-    let activity = LS.get('act');
-
-    function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key; }
-
-    // ---------- RENDER FUNCTIONS ----------
-    function logActivity(msg) {
-      activity.unshift({ msg, ts: new Date().toISOString() });
-      activity = activity.slice(0, 100);
-      LS.set('act', activity);
-      renderActivity();
-    }
-
-    function renderActivity() {
-      const box = $('activity-log');
-      if (!activity.length) { box.innerHTML = '<div class="text-slate-400">' + t('no_activity') + '</div>'; return; }
-      box.innerHTML = activity.map(a => {
-        const tm = new Date(a.ts).toLocaleTimeString();
-        return '<div class="flex gap-2"><span class="text-slate-500">[' + tm + ']</span><span class="text-slate-300">' + a.msg + '</span></div>';
-      }).join('');
-    }
-
-    function renderKPIs() {
-      $('kpi-ben').textContent = beneficiaries.length;
-      const total = transactions.reduce((s, tx) => s + (tx.status === 'SUCCESS' ? tx.amount : 0), 0);
-      $('kpi-htg').textContent = total.toLocaleString();
-      $('kpi-tx').textContent = transactions.length;
-      const ok = transactions.filter(tx => tx.status === 'SUCCESS').length;
-      $('kpi-tx-ok').textContent = ok + ' ' + t('kpi_tx_ok');
-      $('kpi-rate').textContent = transactions.length ? Math.round((ok / transactions.length) * 100) + '%' : '—';
-
-      const byProvider = {};
-      transactions.forEach(tx => { if (tx.status === 'SUCCESS') byProvider[tx.provider] = (byProvider[tx.provider] || 0) + tx.amount; });
-      const entries = Object.entries(byProvider).sort((a,b) => b[1] - a[1]);
-      const max = entries.length ? entries[0][1] : 1;
-      const bars = $('provider-bars');
-      if (!entries.length) { bars.innerHTML = '<div class="text-xs text-slate-400">' + t('no_disbursements') + '</div>'; }
-      else {
-        bars.innerHTML = entries.map(([name, val]) => {
-          const pct = Math.round((val / max) * 100);
-          return '<div><div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300 font-semibold">' + name + '</span><span class="mono text-cyan-300 font-bold">' + val.toLocaleString() + ' HTG</span></div><div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width:' + pct + '%"></div></div></div>';
-        }).join('');
-      }
-    }
-
-    function statusLabel(s) {
-      if (s === 'PAID') return t('status_paid');
-      if (s === 'SUCCESS') return t('status_success');
-      if (s === 'FAILED') return t('status_failed');
-      return t('status_pending');
-    }
-
-    function renderBenTable() {
-      const tb = $('ben-table');
-      $('ben-count-pill').textContent = beneficiaries.length + ' ' + (lang === 'fr' ? 'bénéficiaires' : lang === 'es' ? 'beneficiarios' : lang === 'pt' ? 'beneficiários' : lang === 'ht' ? 'benefisyè' : 'beneficiaries');
-      if (!beneficiaries.length) { tb.innerHTML = ''; $('ben-empty').classList.remove('hidden'); return; }
-      $('ben-empty').classList.add('hidden');
-      tb.innerHTML = beneficiaries.map((b) => {
-        const status = b.status || 'PENDING';
-        const color = status === 'PAID' ? 'text-emerald-300' : status === 'FAILED' ? 'text-rose-300' : 'text-amber-300';
-        return '<tr>' +
-          '<td class="px-3 py-2 text-white font-semibold">' + b.name + '</td>' +
-          '<td class="px-3 py-2 mono text-slate-300">' + b.phone + '</td>' +
-          '<td class="px-3 py-2 text-slate-300">' + b.dept + '</td>' +
-          '<td class="px-3 py-2 text-cyan-300">' + b.provider + '</td>' +
-          '<td class="px-3 py-2 mono text-amber-300">' + (b.token || '—') + '</td>' +
-          '<td class="px-3 py-2 mono text-right text-white">' + (b.amount || 0).toLocaleString() + '</td>' +
-          '<td class="px-3 py-2 ' + color + ' font-bold">' + statusLabel(status) + '</td>' +
-        '</tr>';
-      }).join('');
-    }
-
-    function renderTxTable() {
-      const tb = $('tx-table');
-      if (!transactions.length) { tb.innerHTML = ''; $('tx-empty').classList.remove('hidden'); return; }
-      $('tx-empty').classList.add('hidden');
-      tb.innerHTML = transactions.slice().reverse().map(tx => {
-        const color = tx.status === 'SUCCESS' ? 'text-emerald-300' : tx.status === 'FAILED' ? 'text-rose-300' : 'text-amber-300';
-        return '<tr>' +
-          '<td class="px-3 py-2 mono text-slate-400">' + tx.ref + '</td>' +
-          '<td class="px-3 py-2 text-white">' + tx.beneficiary + '</td>' +
-          '<td class="px-3 py-2 text-cyan-300">' + tx.provider + '</td>' +
-          '<td class="px-3 py-2 mono text-right text-white">' + tx.amount.toLocaleString() + '</td>' +
-          '<td class="px-3 py-2 ' + color + ' font-bold">' + statusLabel(tx.status) + '</td>' +
-          '<td class="px-3 py-2 mono text-slate-400">' + new Date(tx.ts).toLocaleString() + '</td>' +
-        '</tr>';
-      }).join('');
-    }
-
-    function renderProviders() {
-      const grid = $('providers-grid');
-      const providers = t('providers');
-      grid.innerHTML = providers.map(p =>
-        '<div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">' +
-          '<div class="flex items-center justify-between"><span class="text-2xl">' + p.icon + '</span><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">' + p.type + '</span></div>' +
-          '<h3 class="text-sm font-extrabold text-white">' + p.name + '</h3>' +
-          '<p class="text-[11px] text-slate-400">' + p.note + '</p>' +
-          '<div class="text-[10px] mono text-slate-500">API: ' + p.api + '</div>' +
-          '<div class="text-[10px] text-emerald-300 font-semibold">' + p.coverage + '</div>' +
-        '</div>'
-      ).join('');
-    }
-
-    function renderAlignment() {
-      const ul = $('alignment-list');
-      ul.innerHTML = t('alignment_items').map(item => '<li>' + item + '</li>').join('');
-    }
-
-    function renderCompliance() {
-      const grid = $('compliance-grid');
-      const boxes = [
-        { title: t('comp_legal_title'), items: t('comp_legal_items'), color: 'text-cyan-300' },
-        { title: t('comp_reg_title'), items: t('comp_reg_items'), color: 'text-emerald-300' },
-        { title: t('comp_cov_title'), items: t('comp_cov_items'), color: 'text-amber-300' },
-        { title: t('comp_sub_title'), items: t('comp_sub_items'), color: 'text-sky-300' }
-      ];
-      grid.innerHTML = boxes.map(b =>
-        '<div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">' +
-          '<div class="font-extrabold ' + b.color + '">' + b.title + '</div>' +
-          '<ul class="text-slate-300 space-y-1 list-disc list-inside">' + b.items.map(i => '<li>' + i + '</li>').join('') + '</ul>' +
-        '</div>'
-      ).join('');
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = lang;
-      // translate all [data-i18n] elements
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const val = t(key);
-        if (typeof val === 'string') el.textContent = val;
-      });
-      // translate placeholders
-      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        el.placeholder = t(key);
-      });
-      // re-render dynamic sections in the new language
-      renderAlignment();
-      renderCompliance();
-      renderProviders();
-      renderKPIs();
-      renderBenTable();
-      renderTxTable();
-      renderActivity();
-    }
-
-    function refreshAll() {
-      renderKPIs(); renderBenTable(); renderTxTable(); renderActivity();
-      renderProviders(); renderAlignment(); renderCompliance();
-    }
-
-    // ---------- BENEFICIARIES ----------
-    $('ben-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const noid = $('ben-noid').checked;
-      const token = noid ? 'TKN-' + Math.random().toString(36).slice(2, 8).toUpperCase() : null;
-      beneficiaries.push({
-        name: $('ben-name').value.trim(),
-        phone: $('ben-phone').value.trim(),
-        dept: $('ben-dept').value.trim(),
-        provider: $('ben-provider').value,
-        amount: Number($('ben-amount').value) || 10000,
-        noid, token, status: 'PENDING'
-      });
-      LS.set('ben', beneficiaries);
-      logActivity(t('activity_register') + ': ' + $('ben-name').value.trim() + (token ? ' (' + token + ')' : ''));
-      $('ben-form').reset();
-      refreshAll();
     });
-
-    $('ben-seed').addEventListener('click', () => {
-      const demo = [
-        { name:'Marie Jean-Baptiste', phone:'50937001122', dept:'Ouest', provider:'MonCash', amount:10000, noid:false, token:null, status:'PENDING' },
-        { name:'Jean-Claude Pierre', phone:'50944003344', dept:'Artibonite', provider:'Natcash', amount:10000, noid:false, token:null, status:'PENDING' },
-        { name:'Roseline Charles', phone:'50955005566', dept:'Sud', provider:'KESPAM', amount:10000, noid:false, token:null, status:'PENDING' },
-        { name:'Frantz Louis', phone:'50966007788', dept:'Nord', provider:'LeLevier', amount:10000, noid:true, token:'TKN-' + Math.random().toString(36).slice(2,8).toUpperCase(), status:'PENDING' },
-        { name:'Annette Dorsainvil', phone:'50977009900', dept:'Grand\u2019Anse', provider:'CashInEnvelope', amount:10000, noid:true, token:'TKN-' + Math.random().toString(36).slice(2,8).toUpperCase(), status:'PENDING' }
-      ];
-      beneficiaries = beneficiaries.concat(demo);
-      LS.set('ben', beneficiaries);
-      logActivity(t('activity_demo'));
-      refreshAll();
+    beneficiaries.forEach(b => {
+      const last = transactions.slice().reverse().find(tx => tx.beneficiary === b.name);
+      if (last) b.status = last.status === 'SUCCESS' ? 'PAID' : 'FAILED';
     });
+    LS.set('tx', transactions); LS.set('ben', beneficiaries);
+    $('reconcile-summary').classList.remove('hidden');
+    $('reconcile-summary').innerHTML = '<strong class="text-amber-300">' + t('activity_retry') + ':</strong> ' + retried + ' retried';
+    logActivity(t('activity_retry') + ': ' + retried);
+    applyLanguage();
+  });
 
-    $('ben-clear').addEventListener('click', () => {
-      if (!confirm(t('confirm_clear'))) return;
-      beneficiaries = []; transactions = []; activity = [];
-      LS.set('ben', beneficiaries); LS.set('tx', transactions); LS.set('act', activity);
-      refreshAll();
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-cyan-400','text-slate-950'); b.classList.add('text-slate-300'); });
+      btn.classList.add('bg-cyan-400','text-slate-950'); btn.classList.remove('text-slate-300');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      $('tab-' + btn.dataset.tab).classList.remove('hidden');
     });
+  });
 
-    // ---------- DISBURSEMENT ----------
-    function simulateStatus(provider) {
-      const p = provider === 'CashInEnvelope' ? 0.8 : 0.92;
-      return Math.random() < p ? 'SUCCESS' : 'FAILED';
-    }
+  // ============================================================
+  // 6) LANGUAGE SELECTOR — force full re-render
+  // ============================================================
+  $('lang-select').addEventListener('change', (e) => {
+    lang = e.target.value;
+    if (!I18N[lang]) lang = 'en';
+    localStorage.setItem('jcsp_lang_v2', lang);
+    applyLanguage();
+  });
 
-    $('btn-disburse-all').addEventListener('click', () => {
-      if (!beneficiaries.length) { alert(t('alert_no_ben')); return; }
-      const cycle = $('cycle-label').value.trim() || 'CYCLE';
-      const amt = Number($('cycle-amount').value) || 10000;
-      let newTx = [];
-      beneficiaries.forEach(b => {
-        if (b.status === 'PAID') return;
-        const status = simulateStatus(b.provider);
-        const ref = 'TX-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
-        const tx = { ref, beneficiary: b.name, phone: b.phone, provider: b.provider, amount: amt, status, cycle, ts: new Date().toISOString() };
-        newTx.push(tx);
-        transactions.push(tx);
-        b.status = status === 'SUCCESS' ? 'PAID' : 'FAILED';
-      });
-      LS.set('tx', transactions); LS.set('ben', beneficiaries);
-      const ok = newTx.filter(tx => tx.status === 'SUCCESS').length;
-      const total = newTx.reduce((s,tx) => s + tx.amount, 0);
-      $('disburse-summary').classList.remove('hidden');
-      $('disburse-summary').innerHTML = '<strong class="text-cyan-300">' + cycle + ':</strong> ' + newTx.length + ' transactions · ' + ok + ' OK · ' + (newTx.length - ok) + ' FAILED · <strong class="text-emerald-300">' + total.toLocaleString() + ' HTG</strong>';
-      logActivity(t('activity_disburse') + ' ' + cycle + ': ' + ok + '/' + newTx.length);
-      refreshAll();
-    });
-
-    $('btn-export-tx').addEventListener('click', () => {
-      const rows = [['Ref','Beneficiary','Phone','Provider','Amount(HTG)','Status','Cycle','Timestamp']];
-      transactions.forEach(tx => rows.push([tx.ref, tx.beneficiary, tx.phone, tx.provider, tx.amount, tx.status, tx.cycle, tx.ts]));
-      const csv = rows.map(r => r.map(x => '"' + String(x).replace(/"/g,'""') + '"').join(',')).join('\n');
-      const blob = new Blob([csv], { type:'text/csv' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'jarvis-cash-disbursement-ledger.csv';
-      a.click();
-    });
-
-    // ---------- RECONCILIATION ----------
-    $('btn-reconcile').addEventListener('click', () => {
-      let flipped = 0;
-      transactions.forEach(tx => {
-        if (tx.status === 'FAILED' && Math.random() < 0.5) { tx.status = 'SUCCESS'; flipped++; }
-      });
-      LS.set('tx', transactions);
-      $('reconcile-summary').classList.remove('hidden');
-      $('reconcile-summary').innerHTML = '<strong class="text-cyan-300">' + t('activity_reconcile') + ':</strong> ' + transactions.length + ' checked · ' + flipped + ' confirmed';
-      logActivity(t('activity_reconcile') + ': ' + flipped + ' confirmed');
-      refreshAll();
-    });
-
-    $('btn-retry-failed').addEventListener('click', () => {
-      let retried = 0;
-      transactions.forEach(tx => {
-        if (tx.status === 'FAILED') {
-          tx.status = Math.random() < 0.85 ? 'SUCCESS' : 'FAILED';
-          tx.retried = (tx.retried || 0) + 1;
-          retried++;
-        }
-      });
-      beneficiaries.forEach(b => {
-        const last = transactions.slice().reverse().find(tx => tx.beneficiary === b.name);
-        if (last) b.status = last.status === 'SUCCESS' ? 'PAID' : 'FAILED';
-      });
-      LS.set('tx', transactions); LS.set('ben', beneficiaries);
-      $('reconcile-summary').classList.remove('hidden');
-      $('reconcile-summary').innerHTML = '<strong class="text-amber-300">' + t('activity_retry') + ':</strong> ' + retried + ' retried';
-      logActivity(t('activity_retry') + ': ' + retried);
-      refreshAll();
-    });
-
-    // ---------- TABS ----------
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-cyan-400','text-slate-950'); b.classList.add('text-slate-300'); });
-        btn.classList.add('bg-cyan-400','text-slate-950'); btn.classList.remove('text-slate-300');
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        $('tab-' + btn.dataset.tab).classList.remove('hidden');
-      });
-    });
-
-    // ---------- LANGUAGE ----------
-    $('lang-select').addEventListener('change', (e) => {
-      lang = e.target.value;
-      localStorage.setItem('jcsp_lang', lang);
-      applyLanguage();
-    });
-
-    // ---------- INIT ----------
+  // ============================================================
+  // 7) BOOT
+  // ============================================================
+  document.addEventListener('DOMContentLoaded', () => {
     $('lang-select').value = lang;
     applyLanguage();
-    refreshAll();
+  });
   </script>
 </body>
 </html>
