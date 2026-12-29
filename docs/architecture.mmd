@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph CLIENT["IOM Operator Layer"]
+        UI["Jarvis SP Dashboard<br/>(index.html · GitHub Pages)"]
+        AUTH["JWT Auth"]
+    end
+
+    subgraph API["Jarvis SP Backend (Node.js / Express)"]
+        B1["Beneficiary Registry API"]
+        B2["Disbursement Engine"]
+        B3["Reconciliation API"]
+        DB[("PostgreSQL<br/>beneficiaries · transactions")]
+        RQ[("Redis<br/>queue · rate-limit")]
+    end
+
+    subgraph ADAPT["Provider Adapters"]
+        A1["MonCash Adapter<br/>(Digicel Business API)"]
+        A2["Natcash Adapter<br/>(Natcom Business API)"]
+        A3["KESPAM / Le Levier<br/>OTC + Agent"]
+        A4["Western Union /<br/>Unitransfer / MoneyGram"]
+        A5["Cash-in-Envelope<br/>(field ops)"]
+    end
+
+    subgraph EXT["External Rails"]
+        M1["MonCash (Digicel)"]
+        M2["Natcash (Natcom)"]
+        M3["KESPAM · Le Levier"]
+        M4["WU · Unitransfer · MoneyGram"]
+        M5["Field Agents"]
+    end
+
+    subgraph WORKER["Python Worker"]
+        W1["CSV Importer"]
+        W2["Reconcile Worker<br/>(every 5 min)"]
+    end
+
+    SMS["SMS Gateway<br/>FR / HT / EN"]
+
+    UI --> AUTH --> API
+    API --> DB
+    API --> RQ
+    B2 --> ADAPT
+    A1 --> M1
+    A2 --> M2
+    A3 --> M3
+    A4 --> M4
+    A5 --> M5
+    W1 --> DB
+    W2 --> B3
+    B3 --> SMS
+    B2 --> SMS
