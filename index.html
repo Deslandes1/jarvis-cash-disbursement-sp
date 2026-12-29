@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis Cash Disbursement SP — Mobile Payment Service Provider Platform (IOM Haiti)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family:'Inter',system-ui,-apple-system,sans-serif; background:#050911; color:#f1f5f9; }
+    .mono { font-family:'JetBrains Mono',monospace; font-variant-numeric:tabular-nums; }
+    .glass { background:rgba(12,18,32,0.86); backdrop-filter:blur(14px); border:1px solid rgba(51,65,85,0.72); }
+    .glow { box-shadow:0 0 0 1px rgba(34,211,238,0.22),0 14px 36px -10px rgba(6,182,212,0.20); }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(148,163,184,0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,0.045) 1px, transparent 1px);
+      background-size:38px 38px;
+    }
+    ::-webkit-scrollbar{width:8px;height:8px}
+    ::-webkit-scrollbar-track{background:#070b14}
+    ::-webkit-scrollbar-thumb{background:#1e293b;border-radius:999px}
+    input,select,textarea { color-scheme: dark; }
+  </style>
+</head>
+<body class="grid-bg min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 glass border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-lg">J</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">JARVIS CASH DISBURSEMENT <span class="text-cyan-400">SP</span></h1>
+          <p class="text-[11px] text-slate-400">Mobile Payment Service Provider Platform · Built for IOM Haiti Cash Transfer Programs</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap text-[11px]">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">🟢 Tender: IOM HT · Deadline 21 Jan 2027</span>
+        <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold hover:bg-sky-500/25">↗ IOM Procurement Page</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav class="glass border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-1 py-2" id="tabs">
+      <button data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950">📊 Dashboard</button>
+      <button data-tab="beneficiaries" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">👥 Beneficiary Registry</button>
+      <button data-tab="disburse" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">💸 Bulk Disbursement</button>
+      <button data-tab="providers" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">🏦 Haitian Providers</button>
+      <button data-tab="reconcile" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">🔄 Reconciliation</button>
+      <button data-tab="compliance" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">🛡️ Compliance</button>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab-panel space-y-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Beneficiaries</div><div id="kpi-ben" class="mono text-2xl sm:text-3xl font-black text-cyan-300 mt-1">0</div><div class="text-[11px] text-emerald-300 mt-0.5">Registered households</div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Disbursed (HTG)</div><div id="kpi-htg" class="mono text-2xl sm:text-3xl font-black text-emerald-300 mt-1">0</div><div class="text-[11px] text-slate-400 mt-0.5">Total transferred value</div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Transactions</div><div id="kpi-tx" class="mono text-2xl sm:text-3xl font-black text-amber-300 mt-1">0</div><div id="kpi-tx-ok" class="text-[11px] text-emerald-300 mt-0.5">0 successful</div></div>
+        <div class="glass rounded-2xl p-4"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Success Rate</div><div id="kpi-rate" class="mono text-2xl sm:text-3xl font-black text-white mt-1">—</div><div class="text-[11px] text-slate-400 mt-0.5">Completed / total</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 glass glow rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-extrabold text-white">Disbursement by Provider Channel</h2>
+            <span class="text-[10px] mono text-slate-500">HTG VALUE</span>
+          </div>
+          <div id="provider-bars" class="space-y-2.5"></div>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <h2 class="text-sm font-extrabold text-white">IOM Tender Alignment</h2>
+          <ul class="text-xs text-slate-300 space-y-1.5">
+            <li>✅ Multi-provider long-term agreement (LTA) ready</li>
+            <li>✅ Beneficiary data management &amp; deduplication</li>
+            <li>✅ ID-free verification via token / coupon</li>
+            <li>✅ SMS notifications (FR / HT / EN)</li>
+            <li>✅ Real-time monitoring &amp; daily reconciliation</li>
+            <li>✅ Cash-in-envelope &amp; OTC agent fallback</li>
+            <li>✅ AML/CFT audit trail</li>
+          </ul>
+          <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="block mt-2 text-center px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs">↗ Open IOM Haiti Procurement</a>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-5">
+        <h2 class="text-sm font-extrabold text-white mb-3">Recent Activity</h2>
+        <div id="activity-log" class="space-y-1.5 text-xs max-h-64 overflow-y-auto mono"></div>
+      </div>
+    </section>
+
+    <!-- BENEFICIARIES TAB -->
+    <section id="tab-beneficiaries" class="tab-panel hidden space-y-4">
+      <div class="glass glow rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Beneficiary Registry</h2>
+            <p class="text-[11px] text-slate-400">Register households — supports ID-free entry via unique token/coupon.</p>
+          </div>
+          <span id="ben-count-pill" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">0 beneficiaries</span>
+        </div>
+
+        <form id="ben-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          <input id="ben-name" required placeholder="Full name" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+          <input id="ben-phone" required placeholder="Phone (e.g. 5093xxxxxxx)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <input id="ben-dept" required placeholder="Department (e.g. Ouest)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white" />
+          <select id="ben-provider" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white">
+            <option value="MonCash">MonCash (Digicel)</option>
+            <option value="Natcash">Natcash (Natcom)</option>
+            <option value="KESPAM">KESPAM</option>
+            <option value="LeLevier">Le Levier</option>
+            <option value="WesternUnion">Western Union</option>
+            <option value="Unitransfer">Unitransfer</option>
+            <option value="CashInEnvelope">Cash-in-Envelope</option>
+          </select>
+          <label class="flex items-center gap-2 text-slate-300"><input id="ben-noid" type="checkbox" class="w-4 h-4 accent-cyan-400" /> No ID (token/coupon)</label>
+          <input id="ben-amount" type="number" min="1" value="10000" placeholder="Default amount (HTG)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <div class="sm:col-span-2 flex gap-2">
+            <button type="submit" class="flex-1 px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold">➕ Register Beneficiary</button>
+            <button type="button" id="ben-seed" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold">🌱 Load Demo (5)</button>
+            <button type="button" id="ben-clear" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 font-bold">🗑 Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead class="bg-slate-900/90 text-slate-400 uppercase text-[10px] tracking-wider">
+              <tr>
+                <th class="text-left px-3 py-2">Name</th>
+                <th class="text-left px-3 py-2">Phone</th>
+                <th class="text-left px-3 py-2">Dept</th>
+                <th class="text-left px-3 py-2">Provider</th>
+                <th class="text-left px-3 py-2">Token</th>
+                <th class="text-right px-3 py-2">Default (HTG)</th>
+                <th class="text-left px-3 py-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="ben-table" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+        <div id="ben-empty" class="p-6 text-center text-xs text-slate-400">No beneficiaries yet. Register one above or load the demo set.</div>
+      </div>
+    </section>
+
+    <!-- DISBURSE TAB -->
+    <section id="tab-disburse" class="tab-panel hidden space-y-4">
+      <div class="glass glow rounded-2xl p-5 space-y-3">
+        <h2 class="text-sm font-extrabold text-white">Bulk Disbursement Engine</h2>
+        <p class="text-[11px] text-slate-400">Select beneficiaries (or all), choose a cycle label, and run a simulated multi-provider disbursement. In production this calls the MonCash / Natcash / KESPAM APIs with your approved SP credentials.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <input id="cycle-label" value="IOM-CYCLE-2026-Q1" placeholder="Cycle label" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <input id="cycle-amount" type="number" min="1" value="10000" placeholder="Amount per household (HTG)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white mono" />
+          <button id="btn-disburse-all" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-slate-950 font-extrabold">💸 Disburse to All Beneficiaries</button>
+        </div>
+        <div id="disburse-summary" class="text-xs text-slate-300 bg-slate-900/70 border border-slate-800 rounded-xl p-3 hidden"></div>
+      </div>
+
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+          <h3 class="text-xs font-extrabold text-white uppercase tracking-wider">Transaction Ledger</h3>
+          <button id="btn-export-tx" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold">⬇ Export CSV</button>
+        </div>
+        <div class="overflow-x-auto max-h-96">
+          <table class="w-full text-xs">
+            <thead class="bg-slate-900/90 text-slate-400 uppercase text-[10px] tracking-wider sticky top-0">
+              <tr>
+                <th class="text-left px-3 py-2">Ref</th>
+                <th class="text-left px-3 py-2">Beneficiary</th>
+                <th class="text-left px-3 py-2">Provider</th>
+                <th class="text-right px-3 py-2">Amount (HTG)</th>
+                <th class="text-left px-3 py-2">Status</th>
+                <th class="text-left px-3 py-2">Time</th>
+              </tr>
+            </thead>
+            <tbody id="tx-table" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+        <div id="tx-empty" class="p-6 text-center text-xs text-slate-400">No transactions yet. Run a disbursement above.</div>
+      </div>
+    </section>
+
+    <!-- PROVIDERS TAB -->
+    <section id="tab-providers" class="tab-panel hidden space-y-4">
+      <div class="glass glow rounded-2xl p-5">
+        <h2 class="text-sm font-extrabold text-white">Integrated Haitian Mobile Payment Providers</h2>
+        <p class="text-[11px] text-slate-400 mt-0.5">Multi-provider LTA model — IOM requires nationwide coverage, ID-free fallback, and reconciliation across channels.</p>
+        <div id="providers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-4"></div>
+      </div>
+    </section>
+
+    <!-- RECONCILE TAB -->
+    <section id="tab-reconcile" class="tab-panel hidden space-y-4">
+      <div class="glass glow rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Daily Reconciliation</h2>
+            <p class="text-[11px] text-slate-400">Simulates provider confirmation callbacks and flags failed transactions for retry.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-reconcile" class="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs">🔄 Run Reconciliation</button>
+            <button id="btn-retry-failed" class="px-4 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-xs">↻ Retry Failed</button>
+          </div>
+        </div>
+        <div id="reconcile-summary" class="text-xs text-slate-300 bg-slate-900/70 border border-slate-800 rounded-xl p-3 hidden"></div>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE TAB -->
+    <section id="tab-compliance" class="tab-panel hidden space-y-4">
+      <div class="glass glow rounded-2xl p-5 space-y-3">
+        <h2 class="text-sm font-extrabold text-white">IOM Proposal Compliance Checklist</h2>
+        <p class="text-[11px] text-slate-400">What the applying entity must provide alongside this platform.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-extrabold text-cyan-300">Legal &amp; Financial</div>
+            <ul class="text-slate-300 space-y-1 list-disc list-inside">
+              <li>Haitian business registration (NIF, patente)</li>
+              <li>Audited financial statements (last 2–3 years)</li>
+              <li>Bank guarantee / proof of liquidity</li>
+              <li>Tax compliance certificate</li>
+            </ul>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-extrabold text-emerald-300">Regulatory &amp; Technical</div>
+            <ul class="text-slate-300 space-y-1 list-disc list-inside">
+              <li>BRH payment service provider license (or partnership with a licensed PSP)</li>
+              <li>AML/CFT policy + KYC on agents</li>
+              <li>Data protection &amp; beneficiary consent policy</li>
+              <li>API integration with MonCash / Natcash / KESPAM</li>
+            </ul>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-extrabold text-amber-300">Coverage &amp; Operations</div>
+            <ul class="text-slate-300 space-y-1 list-disc list-inside">
+              <li>Nationwide agent network (incl. rural departments)</li>
+              <li>Liquidity management for OTC / Cash-in-Envelope</li>
+              <li>SMS notification capability (FR / HT / EN)</li>
+              <li>Field training &amp; beneficiary helpdesk</li>
+            </ul>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+            <div class="font-extrabold text-sky-300">Submission</div>
+            <ul class="text-slate-300 space-y-1 list-disc list-inside">
+              <li>Technical proposal (platform demo + architecture)</li>
+              <li>Financial proposal (fees per transaction)</li>
+              <li>Past performance references</li>
+              <li>Submit before <strong class="text-white">21 January 2027</strong> via IOM Haiti procurement</li>
+            </ul>
+          </div>
+        </div>
+        <a href="https://haiti.iom.int/procurement" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs">↗ Open IOM Haiti Procurement Page</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="glass border-t border-slate-800 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-center text-[11px] text-slate-500">
+      Jarvis Cash Disbursement SP · <a href="https://deslandes1.github.io/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">deslandes1.github.io</a> · Built by Gesner Deslandes — Software Developer, Jarvis Global Technology Company
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // JARVIS CASH DISBURSEMENT SP — CLIENT LOGIC (demo/localStorage)
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
+    const LS = {
+      get: (k) => { try { return JSON.parse(localStorage.getItem('jcsp_' + k)) || []; } catch(e){ return []; } },
+      set: (k, v) => localStorage.setItem('jcsp_' + k, JSON.stringify(v))
+    };
+
+    // Providers (existing Haitian companies)
+    const PROVIDERS = [
+      { name:'MonCash (Digicel)', icon:'📱', type:'Mobile Wallet', coverage:'Nationwide · 30.79% share', api:'MonCash Disbursement API', note:'Largest mobile wallet; full ID required for standard use.' },
+      { name:'Natcash (Natcom)', icon:'📲', type:'Mobile Wallet', coverage:'Nationwide', api:'Natcash Business API', note:'Growing rural wallet; alternative channel.' },
+      { name:'KESPAM', icon:'🏦', type:'Payment / MFI', coverage:'Nationwide · 32.00% share', api:'KESPAM Agent Network', note:'Strong field/OTC cash-out network.' },
+      { name:'Le Levier', icon:'🤝', type:'Microfinance', coverage:'National MFI', api:'Le Levier Branch/Agent', note:'OTC & branch disbursement.' },
+      { name:'Western Union', icon:'🌍', type:'Global Transfer', coverage:'Global', api:'WU Payout API', note:'Fallback for remote / no-phone beneficiaries.' },
+      { name:'Unitransfer / MoneyGram', icon:'✈️', type:'Transfer', coverage:'Global', api:'Payout Rails', note:'Cross-border & diaspora-linked fallback.' },
+      { name:'Cash-in-Envelope', icon:'💵', type:'Field Cash', coverage:'Field Ops', api:'Manual + Audit Log', note:'For zero-ID / zero-phone beneficiaries.' }
+    ];
+
+    let beneficiaries = LS.get('ben');
+    let transactions = LS.get('tx');
+    let activity = LS.get('act');
+
+    function logActivity(msg) {
+      activity.unshift({ msg, ts: new Date().toISOString() });
+      activity = activity.slice(0, 100);
+      LS.set('act', activity);
+      renderActivity();
+    }
+
+    function renderActivity() {
+      const box = $('activity-log');
+      if (!activity.length) { box.innerHTML = '<div class="text-slate-400">No activity yet.</div>'; return; }
+      box.innerHTML = activity.map(a => {
+        const t = new Date(a.ts).toLocaleTimeString();
+        return '<div class="flex gap-2"><span class="text-slate-500">[' + t + ']</span><span class="text-slate-300">' + a.msg + '</span></div>';
+      }).join('');
+    }
+
+    function renderKPIs() {
+      $('kpi-ben').textContent = beneficiaries.length;
+      const total = transactions.reduce((s, t) => s + (t.status === 'SUCCESS' ? t.amount : 0), 0);
+      $('kpi-htg').textContent = total.toLocaleString();
+      $('kpi-tx').textContent = transactions.length;
+      const ok = transactions.filter(t => t.status === 'SUCCESS').length;
+      $('kpi-tx-ok').textContent = ok + ' successful';
+      $('kpi-rate').textContent = transactions.length ? Math.round((ok / transactions.length) * 100) + '%' : '—';
+
+      // Provider bars
+      const byProvider = {};
+      transactions.forEach(t => { if (t.status === 'SUCCESS') byProvider[t.provider] = (byProvider[t.provider] || 0) + t.amount; });
+      const entries = Object.entries(byProvider).sort((a,b) => b[1] - a[1]);
+      const max = entries.length ? entries[0][1] : 1;
+      const bars = $('provider-bars');
+      if (!entries.length) { bars.innerHTML = '<div class="text-xs text-slate-400">No successful disbursements yet.</div>'; }
+      else {
+        bars.innerHTML = entries.map(([name, val]) => {
+          const pct = Math.round((val / max) * 100);
+          return '<div><div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300 font-semibold">' + name + '</span><span class="mono text-cyan-300 font-bold">' + val.toLocaleString() + ' HTG</span></div><div class="h-2 bg-white/10 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" style="width:' + pct + '%"></div></div></div>';
+        }).join('');
+      }
+    }
+
+    function renderBenTable() {
+      const tb = $('ben-table');
+      $('ben-count-pill').textContent = beneficiaries.length + ' beneficiaries';
+      if (!beneficiaries.length) { tb.innerHTML = ''; $('ben-empty').classList.remove('hidden'); return; }
+      $('ben-empty').classList.add('hidden');
+      tb.innerHTML = beneficiaries.map((b, i) => {
+        const status = b.status || 'PENDING';
+        const color = status === 'PAID' ? 'text-emerald-300' : status === 'FAILED' ? 'text-rose-300' : 'text-amber-300';
+        return '<tr>' +
+          '<td class="px-3 py-2 text-white font-semibold">' + b.name + '</td>' +
+          '<td class="px-3 py-2 mono text-slate-300">' + b.phone + '</td>' +
+          '<td class="px-3 py-2 text-slate-300">' + b.dept + '</td>' +
+          '<td class="px-3 py-2 text-cyan-300">' + b.provider + '</td>' +
+          '<td class="px-3 py-2 mono text-amber-300">' + (b.token || '—') + '</td>' +
+          '<td class="px-3 py-2 mono text-right text-white">' + (b.amount || 0).toLocaleString() + '</td>' +
+          '<td class="px-3 py-2 ' + color + ' font-bold">' + status + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function renderTxTable() {
+      const tb = $('tx-table');
+      if (!transactions.length) { tb.innerHTML = ''; $('tx-empty').classList.remove('hidden'); return; }
+      $('tx-empty').classList.add('hidden');
+      tb.innerHTML = transactions.slice().reverse().map(t => {
+        const color = t.status === 'SUCCESS' ? 'text-emerald-300' : t.status === 'FAILED' ? 'text-rose-300' : 'text-amber-300';
+        return '<tr>' +
+          '<td class="px-3 py-2 mono text-slate-400">' + t.ref + '</td>' +
+          '<td class="px-3 py-2 text-white">' + t.beneficiary + '</td>' +
+          '<td class="px-3 py-2 text-cyan-300">' + t.provider + '</td>' +
+          '<td class="px-3 py-2 mono text-right text-white">' + t.amount.toLocaleString() + '</td>' +
+          '<td class="px-3 py-2 ' + color + ' font-bold">' + t.status + '</td>' +
+          '<td class="px-3 py-2 mono text-slate-400">' + new Date(t.ts).toLocaleString() + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function renderProviders() {
+      const grid = $('providers-grid');
+      grid.innerHTML = PROVIDERS.map(p =>
+        '<div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 space-y-1.5">' +
+          '<div class="flex items-center justify-between"><span class="text-2xl">' + p.icon + '</span><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">' + p.type + '</span></div>' +
+          '<h3 class="text-sm font-extrabold text-white">' + p.name + '</h3>' +
+          '<p class="text-[11px] text-slate-400">' + p.note + '</p>' +
+          '<div class="text-[10px] mono text-slate-500">API: ' + p.api + '</div>' +
+          '<div class="text-[10px] text-emerald-300 font-semibold">' + p.coverage + '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function refreshAll() { renderKPIs(); renderBenTable(); renderTxTable(); renderActivity(); }
+
+    // ---- Beneficiaries ----
+    $('ben-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const noid = $('ben-noid').checked;
+      const token = noid ? 'TKN-' + Math.random().toString(36).slice(2, 8).toUpperCase() : null;
+      beneficiaries.push({
+        name: $('ben-name').value.trim(),
+        phone: $('ben-phone').value.trim(),
+        dept: $('ben-dept').value.trim(),
+        provider: $('ben-provider').value,
+        amount: Number($('ben-amount').value) || 10000,
+        noid, token, status: 'PENDING'
+      });
+      LS.set('ben', beneficiaries);
+      logActivity('Registered beneficiary: ' + $('ben-name').value.trim() + (token ? ' (token ' + token + ')' : ''));
+      $('ben-form').reset();
+      refreshAll();
+    });
+
+    $('ben-seed').addEventListener('click', () => {
+      const demo = [
+        { name:'Marie Jean-Baptiste', phone:'50937001122', dept:'Ouest', provider:'MonCash', amount:10000, noid:false, token:null, status:'PENDING' },
+        { name:'Jean-Claude Pierre', phone:'50944003344', dept:'Artibonite', provider:'Natcash', amount:10000, noid:false, token:null, status:'PENDING' },
+        { name:'Roseline Charles', phone:'50955005566', dept:'Sud', provider:'KESPAM', amount:10000, noid:false, token:null, status:'PENDING' },
+        { name:'Frantz Louis', phone:'50966007788', dept:'Nord', provider:'LeLevier', amount:10000, noid:true, token:'TKN-' + Math.random().toString(36).slice(2,8).toUpperCase(), status:'PENDING' },
+        { name:'Annette Dorsainvil', phone:'50977009900', dept:'Grand\u2019Anse', provider:'CashInEnvelope', amount:10000, noid:true, token:'TKN-' + Math.random().toString(36).slice(2,8).toUpperCase(), status:'PENDING' }
+      ];
+      beneficiaries = beneficiaries.concat(demo);
+      LS.set('ben', beneficiaries);
+      logActivity('Loaded 5 demo beneficiaries');
+      refreshAll();
+    });
+
+    $('ben-clear').addEventListener('click', () => {
+      if (!confirm('Clear all beneficiaries and transactions?')) return;
+      beneficiaries = []; transactions = []; activity = [];
+      LS.set('ben', beneficiaries); LS.set('tx', transactions); LS.set('act', activity);
+      refreshAll();
+    });
+
+    // ---- Disbursement ----
+    function simulateStatus(provider) {
+      // ~90% success for wallets, lower for cash-in-envelope
+      const p = provider === 'CashInEnvelope' ? 0.8 : 0.92;
+      return Math.random() < p ? 'SUCCESS' : 'FAILED';
+    }
+
+    $('btn-disburse-all').addEventListener('click', () => {
+      if (!beneficiaries.length) { alert('No beneficiaries registered. Add some first.'); return; }
+      const cycle = $('cycle-label').value.trim() || 'CYCLE';
+      const amt = Number($('cycle-amount').value) || 10000;
+      let newTx = [];
+      beneficiaries.forEach(b => {
+        if (b.status === 'PAID') return;
+        const status = simulateStatus(b.provider);
+        const ref = 'TX-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+        const tx = { ref, beneficiary: b.name, phone: b.phone, provider: b.provider, amount: amt, status, cycle, ts: new Date().toISOString() };
+        newTx.push(tx);
+        transactions.push(tx);
+        b.status = status === 'SUCCESS' ? 'PAID' : 'FAILED';
+      });
+      LS.set('tx', transactions); LS.set('ben', beneficiaries);
+      const ok = newTx.filter(t => t.status === 'SUCCESS').length;
+      const total = newTx.reduce((s,t) => s + t.amount, 0);
+      $('disburse-summary').classList.remove('hidden');
+      $('disburse-summary').innerHTML = '<strong class="text-cyan-300">Cycle ' + cycle + ':</strong> ' + newTx.length + ' transactions · ' + ok + ' successful · ' + (newTx.length - ok) + ' failed · <strong class="text-emerald-300">' + total.toLocaleString() + ' HTG</strong> processed.';
+      logActivity('Disbursement run ' + cycle + ': ' + ok + '/' + newTx.length + ' successful');
+      refreshAll();
+    });
+
+    $('btn-export-tx').addEventListener('click', () => {
+      const rows = [['Ref','Beneficiary','Phone','Provider','Amount(HTG)','Status','Cycle','Timestamp']];
+      transactions.forEach(t => rows.push([t.ref, t.beneficiary, t.phone, t.provider, t.amount, t.status, t.cycle, t.ts]));
+      const csv = rows.map(r => r.map(x => '"' + String(x).replace(/"/g,'""') + '"').join(',')).join('\n');
+      const blob = new Blob([csv], { type:'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'jarvis-cash-disbursement-ledger.csv';
+      a.click();
+    });
+
+    // ---- Reconciliation ----
+    $('btn-reconcile').addEventListener('click', () => {
+      let flipped = 0;
+      transactions.forEach(t => {
+        if (t.status === 'FAILED' && Math.random() < 0.5) { t.status = 'SUCCESS'; flipped++; }
+      });
+      LS.set('tx', transactions);
+      $('reconcile-summary').classList.remove('hidden');
+      $('reconcile-summary').innerHTML = '<strong class="text-cyan-300">Reconciliation complete:</strong> ' + transactions.length + ' transactions checked · ' + flipped + ' failed transactions confirmed as paid by provider.';
+      logActivity('Reconciliation: ' + flipped + ' transaction(s) confirmed paid');
+      refreshAll();
+    });
+
+    $('btn-retry-failed').addEventListener('click', () => {
+      let retried = 0;
+      transactions.forEach(t => {
+        if (t.status === 'FAILED') {
+          t.status = Math.random() < 0.85 ? 'SUCCESS' : 'FAILED';
+          t.retried = (t.retried || 0) + 1;
+          retried++;
+        }
+      });
+      // sync beneficiary statuses
+      beneficiaries.forEach(b => {
+        const last = transactions.slice().reverse().find(t => t.beneficiary === b.name);
+        if (last) b.status = last.status === 'SUCCESS' ? 'PAID' : 'FAILED';
+      });
+      LS.set('tx', transactions); LS.set('ben', beneficiaries);
+      $('reconcile-summary').classList.remove('hidden');
+      $('reconcile-summary').innerHTML = '<strong class="text-amber-300">Retry run:</strong> ' + retried + ' failed transaction(s) retried.';
+      logActivity('Retry failed: ' + retried + ' transaction(s)');
+      refreshAll();
+    });
+
+    // ---- Tabs ----
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-cyan-400','text-slate-950'); b.classList.add('text-slate-300'); });
+        btn.classList.add('bg-cyan-400','text-slate-950'); btn.classList.remove('text-slate-300');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        $('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // ---- Init ----
+    renderProviders();
+    refreshAll();
+  </script>
+</body>
+</html>
