@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jarvis Cash Disbursement SP — Mobile Payment Service Provider Platform (IOM Haiti) · by Gesner Deslandes</title>
+  <title>JARVIS CASH DISBURSEMENT SP — Mobile Payment Service Provider Platform · Built for IOM Haiti Cash Transfer Programs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,12 +23,11 @@
     ::-webkit-scrollbar-track{background:#070b14}
     ::-webkit-scrollbar-thumb{background:#1e293b;border-radius:999px}
     input,select,textarea { color-scheme: dark; }
-    /* Debug indicator */
-    #lang-indicator { transition: all .2s; }
   </style>
 </head>
 <body class="grid-bg min-h-screen flex flex-col">
 
+  <!-- HEADER -->
   <header class="sticky top-0 z-30 glass border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -54,6 +53,7 @@
     </div>
   </header>
 
+  <!-- NAV TABS -->
   <nav class="glass border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap gap-1 py-2" id="tabs">
       <button data-tab="dashboard" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950"><span data-i18n="tab_dashboard"></span></button>
@@ -61,6 +61,7 @@
       <button data-tab="disburse" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_disburse"></span></button>
       <button data-tab="providers" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_providers"></span></button>
       <button data-tab="reconcile" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_reconcile"></span></button>
+      <button data-tab="receipt" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_receipt"></span></button>
       <button data-tab="compliance" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800"><span data-i18n="tab_compliance"></span></button>
     </div>
   </nav>
@@ -95,6 +96,7 @@
         <div id="activity-log" class="space-y-1.5 text-xs max-h-64 overflow-y-auto mono"></div>
       </div>
 
+      <!-- DEVELOPER & OWNER CARD -->
       <div class="glass rounded-2xl p-5 border border-cyan-500/30 glow">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-4">
@@ -226,6 +228,33 @@
       </div>
     </section>
 
+    <!-- NEW: PROPOSAL RECEIPT TAB (EMBEDS REMOTE RECEIPT APP) -->
+    <section id="tab-receipt" class="tab-panel hidden space-y-4">
+      <div class="glass glow rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-white" data-i18n="receipt_title"></h2>
+            <p class="text-[11px] text-slate-400" data-i18n="receipt_subtitle"></p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <a href="https://deslandes1.github.io/Jarvis-remote-receit-2026-iom-proposal/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition" data-i18n="open_receipt_tab"></a>
+            <button id="btn-reload-receipt" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold text-xs" data-i18n="reload_receipt"></button>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-800 bg-white" style="height: 78vh; min-height: 560px;">
+          <iframe
+            id="receipt-iframe"
+            src="https://deslandes1.github.io/Jarvis-remote-receit-2026-iom-proposal/"
+            title="JARVIS CASH DISBURSEMENT SP · IOM Proposal Receipt Sheet"
+            class="w-full h-full border-0"
+            allow="clipboard-write; print; fullscreen"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="text-[11px] text-slate-400" data-i18n="receipt_note"></p>
+      </div>
+    </section>
+
     <section id="tab-compliance" class="tab-panel hidden space-y-4">
       <div class="glass glow rounded-2xl p-5 space-y-3">
         <h2 class="text-sm font-extrabold text-white" data-i18n="compliance_title"></h2>
@@ -253,7 +282,7 @@
 
   <script>
   // ============================================================
-  // 1) ALL TRANSLATIONS (EN / FR / HT / ES / PT)
+  // 1) TRANSLATIONS (EN / FR / HT / ES / PT)
   // ============================================================
   const I18N = {
     en: {
@@ -261,7 +290,7 @@
       brand_subtitle:'Mobile Payment Service Provider Platform · Built for IOM Haiti Cash Transfer Programs',
       tender_pill:'🟢 Tender: IOM HT · Deadline 21 Jan 2027',
       iom_link:'↗ IOM Procurement Page',
-      tab_dashboard:'📊 Dashboard', tab_beneficiaries:'👥 Beneficiary Registry', tab_disburse:'💸 Bulk Disbursement', tab_providers:'🏦 Haitian Providers', tab_reconcile:'🔄 Reconciliation', tab_compliance:'🛡️ Compliance',
+      tab_dashboard:'📊 Dashboard', tab_beneficiaries:'👥 Beneficiary Registry', tab_disburse:'💸 Bulk Disbursement', tab_providers:'🏦 Haitian Providers', tab_reconcile:'🔄 Reconciliation', tab_receipt:'🧾 Proposal Receipt', tab_compliance:'🛡️ Compliance',
       kpi_ben:'Beneficiaries', kpi_ben_sub:'Registered households',
       kpi_htg:'Disbursed (HTG)', kpi_htg_sub:'Total transferred value',
       kpi_tx:'Transactions', kpi_tx_ok:'successful',
@@ -282,6 +311,9 @@
       providers_title:'Integrated Haitian Mobile Payment Providers', providers_subtitle:'Multi-provider LTA model — IOM requires nationwide coverage, ID-free fallback, and reconciliation across channels.',
       reconcile_title:'Daily Reconciliation', reconcile_subtitle:'Simulates provider confirmation callbacks and flags failed transactions for retry.',
       btn_reconcile:'🔄 Run Reconciliation', btn_retry_failed:'↻ Retry Failed',
+      receipt_title:'IOM Proposal Receipt Sheet (Remote App)', receipt_subtitle:'Embedded 2026 receipt book — 100 online receipts with multilingual support, signature styles, print and copy.',
+      open_receipt_tab:'↗ Open Receipt in New Tab', reload_receipt:'↻ Reload Receipt',
+      receipt_note:'If the receipt does not appear, click "Open Receipt in New Tab".',
       compliance_title:'IOM Proposal Compliance Checklist', compliance_subtitle:'What the applying entity must provide alongside this platform.',
       comp_legal_title:'Legal & Financial',
       comp_legal_items:['Haitian business registration (NIF, patente)','Audited financial statements (last 2–3 years)','Bank guarantee / proof of liquidity','Tax compliance certificate'],
@@ -312,7 +344,7 @@
       brand_subtitle:'Plateforme de prestataire de services de paiement mobile · Conçue pour les programmes de transferts monétaires de l\'OIM en Haïti',
       tender_pill:'🟢 Appel d\'offres : OIM HT · Date limite 21 janv. 2027',
       iom_link:'↗ Page d\'approvisionnement OIM',
-      tab_dashboard:'📊 Tableau de bord', tab_beneficiaries:'👥 Registre des bénéficiaires', tab_disburse:'💸 Décaissement groupé', tab_providers:'🏦 Fournisseurs haïtiens', tab_reconcile:'🔄 Réconciliation', tab_compliance:'🛡️ Conformité',
+      tab_dashboard:'📊 Tableau de bord', tab_beneficiaries:'👥 Registre des bénéficiaires', tab_disburse:'💸 Décaissement groupé', tab_providers:'🏦 Fournisseurs haïtiens', tab_reconcile:'🔄 Réconciliation', tab_receipt:'🧾 Reçu de proposition', tab_compliance:'🛡️ Conformité',
       kpi_ben:'Bénéficiaires', kpi_ben_sub:'Ménages enregistrés',
       kpi_htg:'Décaissé (HTG)', kpi_htg_sub:'Valeur totale transférée',
       kpi_tx:'Transactions', kpi_tx_ok:'réussies',
@@ -333,6 +365,9 @@
       providers_title:'Fournisseurs haïtiens de paiement mobile intégrés', providers_subtitle:'Modèle LTA multi-fournisseurs — l\'OIM exige une couverture nationale, une solution sans pièce d\'identité et une réconciliation multi-canaux.',
       reconcile_title:'Réconciliation quotidienne', reconcile_subtitle:'Simule les rappels de confirmation des fournisseurs et signale les transactions échouées pour nouvel essai.',
       btn_reconcile:'🔄 Lancer la réconciliation', btn_retry_failed:'↻ Réessayer les échecs',
+      receipt_title:'Fiche de reçu de proposition OIM (Application distante)', receipt_subtitle:'Carnet de reçus 2026 intégré — 100 reçus en ligne avec support multilingue, styles de signature, impression et copie.',
+      open_receipt_tab:'↗ Ouvrir le reçu dans un nouvel onglet', reload_receipt:'↻ Recharger le reçu',
+      receipt_note:'Si le reçu n\'apparaît pas, cliquez sur « Ouvrir le reçu dans un nouvel onglet ».',
       compliance_title:'Liste de conformité pour la proposition OIM', compliance_subtitle:'Ce que l\'entité soumissionnaire doit fournir en plus de cette plateforme.',
       comp_legal_title:'Juridique & Financier',
       comp_legal_items:['Enregistrement commercial haïtien (NIF, patente)','États financiers audités (2–3 dernières années)','Garantie bancaire / preuve de liquidité','Certificat de conformité fiscale'],
@@ -363,7 +398,7 @@
       brand_subtitle:'Platfòm Founisè Sèvis Peman Mobil · Konstwi pou pwogram transfè lajan OIM an Ayiti',
       tender_pill:'🟢 Apèl OIM HT · Dat limit 21 janv. 2027',
       iom_link:'↗ Paj Akizisyon OIM',
-      tab_dashboard:'📊 Tablo bò', tab_beneficiaries:'👥 Rejis Benefisyè', tab_disburse:'💸 Debousman an mas', tab_providers:'🏦 Founisè ayisyen', tab_reconcile:'🔄 Rekonsilyasyon', tab_compliance:'🛡️ Konfòmite',
+      tab_dashboard:'📊 Tablo bò', tab_beneficiaries:'👥 Rejis Benefisyè', tab_disburse:'💸 Debousman an mas', tab_providers:'🏦 Founisè ayisyen', tab_reconcile:'🔄 Rekonsilyasyon', tab_receipt:'🧾 Resi Pwopozisyon', tab_compliance:'🛡️ Konfòmite',
       kpi_ben:'Benefisyè', kpi_ben_sub:'Kay anrejistre',
       kpi_htg:'Debouse (HTG)', kpi_htg_sub:'Valè total transfere',
       kpi_tx:'Tranzaksyon', kpi_tx_ok:'reisi',
@@ -384,6 +419,9 @@
       providers_title:'Founisè ayisyen peman mobil entegre', providers_subtitle:'Modèl LTA milti-founisè — OIM mande kouvèti nasyonal, solisyon san pyès idantite, ak rekonsilyasyon sou plizyè kanal.',
       reconcile_title:'Rekonsilyasyon chak jou', reconcile_subtitle:'Simile rapèl konfimasyon founisè yo epi make tranzaksyon ki echwe pou re-eseye.',
       btn_reconcile:'🔄 Lanse Rekonsilyasyon', btn_retry_failed:'↻ Re-eseye Echèk yo',
+      receipt_title:'Fich Resi Pwopozisyon OIM (Aplikasyon aleka)', receipt_subtitle:'Liv resi 2026 entegre — 100 resi sou entènèt ak sipò miltileng, stil siyati, enprime ak kopye.',
+      open_receipt_tab:'↗ Louvri resi a nan yon nouvo onglet', reload_receipt:'↻ Rechaje resi a',
+      receipt_note:'Si resi a pa parèt, klike sou « Louvri resi a nan yon nouvo onglet ».',
       compliance_title:'Lis Konfòmite pou Pwopozisyon OIM', compliance_subtitle:'Sa antite ki soumèt la dwe bay ansanm ak platfòm sa a.',
       comp_legal_title:'Legal & Finansye',
       comp_legal_items:['Anrejistreman biznis ayisyen (NIF, patant)','Etaz finansye odite (2–3 dènye ane)','Garanti labank / prèv likidite','Sètifika konfòmite taks'],
@@ -414,7 +452,7 @@
       brand_subtitle:'Plataforma de Proveedor de Servicios de Pago Móvil · Creada para los Programas de Transferencias Monetarias de OIM Haití',
       tender_pill:'🟢 Licitación: OIM HT · Fecha límite 21 ene 2027',
       iom_link:'↗ Página de Adquisiciones OIM',
-      tab_dashboard:'📊 Panel', tab_beneficiaries:'👥 Registro de Beneficiarios', tab_disburse:'💸 Desembolso Masivo', tab_providers:'🏦 Proveedores Haitianos', tab_reconcile:'🔄 Conciliación', tab_compliance:'🛡️ Cumplimiento',
+      tab_dashboard:'📊 Panel', tab_beneficiaries:'👥 Registro de Beneficiarios', tab_disburse:'💸 Desembolso Masivo', tab_providers:'🏦 Proveedores Haitianos', tab_reconcile:'🔄 Conciliación', tab_receipt:'🧾 Recibo de Propuesta', tab_compliance:'🛡️ Cumplimiento',
       kpi_ben:'Beneficiarios', kpi_ben_sub:'Hogares registrados',
       kpi_htg:'Desembolsado (HTG)', kpi_htg_sub:'Valor total transferido',
       kpi_tx:'Transacciones', kpi_tx_ok:'exitosas',
@@ -435,6 +473,9 @@
       providers_title:'Proveedores Haitianos de Pago Móvil Integrados', providers_subtitle:'Modelo LTA multi-proveedor — OIM exige cobertura nacional, respaldo sin identificación y conciliación multicanal.',
       reconcile_title:'Conciliación Diaria', reconcile_subtitle:'Simula callbacks de confirmación del proveedor y marca transacciones fallidas para reintento.',
       btn_reconcile:'🔄 Ejecutar Conciliación', btn_retry_failed:'↻ Reintentar Fallidas',
+      receipt_title:'Hoja de Recibo de Propuesta OIM (Aplicación Remota)', receipt_subtitle:'Libro de recibos 2026 integrado — 100 recibos en línea con soporte multilingüe, estilos de firma, impresión y copia.',
+      open_receipt_tab:'↗ Abrir recibo en nueva pestaña', reload_receipt:'↻ Recargar recibo',
+      receipt_note:'Si el recibo no aparece, haga clic en «Abrir recibo en nueva pestaña».',
       compliance_title:'Lista de Cumplimiento para la Propuesta OIM', compliance_subtitle:'Lo que la entidad solicitante debe proporcionar junto con esta plataforma.',
       comp_legal_title:'Legal y Financiero',
       comp_legal_items:['Registro comercial haitiano (NIF, patente)','Estados financieros auditados (últimos 2–3 años)','Garantía bancaria / prueba de liquidez','Certificado de cumplimiento fiscal'],
@@ -465,7 +506,7 @@
       brand_subtitle:'Plataforma de Provedor de Serviços de Pagamento Móvel · Criada para os Programas de Transferência Monetária da OIM Haiti',
       tender_pill:'🟢 Licitação: OIM HT · Prazo 21 jan 2027',
       iom_link:'↗ Página de Aquisições da OIM',
-      tab_dashboard:'📊 Painel', tab_beneficiaries:'👥 Registro de Beneficiários', tab_disburse:'💸 Desembolso em Massa', tab_providers:'🏦 Provedores Haitianos', tab_reconcile:'🔄 Reconciliação', tab_compliance:'🛡️ Conformidade',
+      tab_dashboard:'📊 Painel', tab_beneficiaries:'👥 Registro de Beneficiários', tab_disburse:'💸 Desembolso em Massa', tab_providers:'🏦 Provedores Haitianos', tab_reconcile:'🔄 Reconciliação', tab_receipt:'🧾 Recibo de Proposta', tab_compliance:'🛡️ Conformidade',
       kpi_ben:'Beneficiários', kpi_ben_sub:'Famílias registradas',
       kpi_htg:'Desembolsado (HTG)', kpi_htg_sub:'Valor total transferido',
       kpi_tx:'Transações', kpi_tx_ok:'bem-sucedidas',
@@ -486,6 +527,9 @@
       providers_title:'Provedores Haitianos de Pagamento Móvel Integrados', providers_subtitle:'Modelo LTA multi-provedor — a OIM exige cobertura nacional, reserva sem documento e reconciliação multicanal.',
       reconcile_title:'Reconciliação Diária', reconcile_subtitle:'Simula callbacks de confirmação do provedor e sinaliza transações falhas para nova tentativa.',
       btn_reconcile:'🔄 Executar Reconciliação', btn_retry_failed:'↻ Repetir Falhas',
+      receipt_title:'Folha de Recibo de Proposta OIM (Aplicação Remota)', receipt_subtitle:'Livro de recibos 2026 incorporado — 100 recibos online com suporte multilíngue, estilos de assinatura, impressão e cópia.',
+      open_receipt_tab:'↗ Abrir recibo em nova aba', reload_receipt:'↻ Recarregar recibo',
+      receipt_note:'Se o recibo não aparecer, clique em «Abrir recibo em nova aba».',
       compliance_title:'Lista de Conformidade para a Proposta da OIM', compliance_subtitle:'O que a entidade solicitante deve fornecer junto com esta plataforma.',
       comp_legal_title:'Legal e Financeiro',
       comp_legal_items:['Registro comercial haitiano (NIF, patente)','Demonstrações financeiras auditadas (últimos 2–3 anos)','Garantia bancária / prova de liquidez','Certificado de conformidade fiscal'],
@@ -513,9 +557,6 @@
     }
   };
 
-  // ============================================================
-  // 2) STATE
-  // ============================================================
   const $ = (id) => document.getElementById(id);
   const LS = {
     get: (k) => { try { return JSON.parse(localStorage.getItem('jcsp_' + k)) || []; } catch(e){ return []; } },
@@ -533,9 +574,6 @@
     return (pack[key] !== undefined) ? pack[key] : I18N.en[key];
   }
 
-  // ============================================================
-  // 3) RENDER FUNCTIONS (all read t() at call time)
-  // ============================================================
   function renderActivity() {
     const box = $('activity-log');
     if (!activity.length) { box.innerHTML = '<div class="text-slate-400">' + t('no_activity') + '</div>'; return; }
@@ -647,16 +685,11 @@
     ).join('');
   }
 
-  // ============================================================
-  // 4) LANGUAGE ENGINE — single source of truth
-  // ============================================================
   function applyLanguage() {
     document.documentElement.lang = lang;
-    // update indicator
     const ind = $('lang-indicator');
     if (ind) ind.textContent = lang.toUpperCase();
 
-    // static elements
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       const val = t(key);
@@ -667,7 +700,6 @@
       el.placeholder = t(key);
     });
 
-    // dynamic sections — MUST re-render AFTER static text
     renderAlignment();
     renderCompliance();
     renderProviders();
@@ -677,9 +709,6 @@
     renderActivity();
   }
 
-  // ============================================================
-  // 5) EVENT HANDLERS
-  // ============================================================
   function logActivity(msg) {
     activity.unshift({ msg, ts: new Date().toISOString() });
     activity = activity.slice(0, 100);
@@ -797,6 +826,12 @@
     applyLanguage();
   });
 
+  // Receipt iframe reload
+  $('btn-reload-receipt').addEventListener('click', () => {
+    const iframe = $('receipt-iframe');
+    iframe.src = iframe.src;
+  });
+
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-cyan-400','text-slate-950'); b.classList.add('text-slate-300'); });
@@ -806,9 +841,6 @@
     });
   });
 
-  // ============================================================
-  // 6) LANGUAGE SELECTOR — force full re-render
-  // ============================================================
   $('lang-select').addEventListener('change', (e) => {
     lang = e.target.value;
     if (!I18N[lang]) lang = 'en';
@@ -816,9 +848,6 @@
     applyLanguage();
   });
 
-  // ============================================================
-  // 7) BOOT
-  // ============================================================
   document.addEventListener('DOMContentLoaded', () => {
     $('lang-select').value = lang;
     applyLanguage();
